@@ -16,6 +16,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
   <meta name="theme-color" content="#f9fafb">
+  <script>
+    (() => {
+      const savedTheme = window.localStorage.getItem('Stellar.theme')
+      const hasManualTheme = window.localStorage.getItem('Stellar.theme.manual') === 'true'
+      const theme = hasManualTheme && (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark'
+      document.documentElement.setAttribute('data-theme', theme)
+    })()
+  </script>
   
   <title>分类：2025-11 - Jakic's Blog</title>
 
@@ -512,18 +520,12 @@ JVM...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg styl
 
 <script type="text/javascript">
   const applyTheme = (theme) => {
-    if (theme === 'auto') {
-      document.documentElement.removeAttribute('data-theme')
-    } else {
-      document.documentElement.setAttribute('data-theme', theme)
-    }
-
+    document.documentElement.setAttribute('data-theme', theme)
     applyThemeToGiscus(theme)
+    updateThemeToggleButton(theme)
   }
 
   const applyThemeToGiscus = (theme) => {
-    theme = theme === 'auto' ? 'preferred_color_scheme' : theme
-
     const cmt = document.getElementById('giscus')
     if (cmt) {
       // This works before giscus load.
@@ -540,41 +542,52 @@ JVM...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg styl
   }
 
   const switchTheme = () => {
-    // light -> dark -> auto -> light -> ...
     const currentTheme = document.documentElement.getAttribute('data-theme')
-    let newTheme;
-    switch (currentTheme) {
-      case 'light':
-        newTheme = 'dark'
-        break
-      case 'dark':
-        newTheme = 'auto'
-        break
-      default:
-        newTheme = 'light'
-    }
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark'
     applyTheme(newTheme)
     window.localStorage.setItem('Stellar.theme', newTheme)
-    utils.dark.mode = newTheme === 'auto' ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : newTheme;
+    window.localStorage.setItem('Stellar.theme.manual', 'true')
+    utils.dark.mode = newTheme;
     utils.dark.method.toggle.start();
 
     const messages = {
       light: `切换到浅色模式`,
       dark: `切换到深色模式`,
-      auto: `切换到跟随系统配色`,
     }
     hud?.toast?.(messages[newTheme])
   }
 
+  const updateThemeToggleButton = (theme) => {
+    const btn = document.querySelector('.theme-toggle-button')
+    if (!btn) return
+    const isDark = theme === 'dark'
+    btn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式')
+    btn.setAttribute('title', isDark ? '切换到浅色模式' : '切换到深色模式')
+    btn.innerHTML = isDark ? '<span class="theme-toggle-icon sun">☀</span>' : '<span class="theme-toggle-icon moon">☾</span>'
+  }
+
+  const mountThemeToggleButton = () => {
+    if (document.querySelector('.theme-toggle-button')) return
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'theme-toggle-button'
+    btn.addEventListener('click', switchTheme)
+    document.body.appendChild(btn)
+    updateThemeToggleButton(document.documentElement.getAttribute('data-theme') || 'dark')
+  }
+
   (() => {
-    // Apply user's preferred theme, if any.
     const theme = window.localStorage.getItem('Stellar.theme')
-    if (theme !== null) {
-      applyTheme(theme)
-    } else {
-      utils.dark.mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
+    const hasManualTheme = window.localStorage.getItem('Stellar.theme.manual') === 'true'
+    const initialTheme = hasManualTheme && (theme === 'light' || theme === 'dark') ? theme : 'dark'
+    applyTheme(initialTheme)
+    utils.dark.mode = initialTheme;
     utils.dark.method.toggle.start();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountThemeToggleButton)
+    } else {
+      mountThemeToggleButton()
+    }
   })()
 </script>
 

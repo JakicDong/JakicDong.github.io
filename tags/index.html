@@ -16,6 +16,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
   <meta name="theme-color" content="#f9fafb">
+  <script>
+    (() => {
+      const savedTheme = window.localStorage.getItem('Stellar.theme')
+      const hasManualTheme = window.localStorage.getItem('Stellar.theme.manual') === 'true'
+      const theme = hasManualTheme && (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark'
+      document.documentElement.setAttribute('data-theme', theme)
+    })()
+  </script>
   
   <title>标签 - Jakic's Blog</title>
 
@@ -169,8 +177,8 @@
           <span class='name'>TecHub</span>
         </a>
       
-        <a class='tag' href="/tags/Go/">
-          <span class='name'>Go</span>
+        <a class='tag' href="/tags/%E5%B9%B6%E5%8F%91/">
+          <span class='name'>并发</span>
         </a>
       
         <a class='tag' href="/tags/JVM/">
@@ -181,20 +189,20 @@
           <span class='name'>集合</span>
         </a>
       
-        <a class='tag' href="/tags/java/">
-          <span class='name'>java</span>
-        </a>
-      
-        <a class='tag' href="/tags/%E5%B9%B6%E5%8F%91/">
-          <span class='name'>并发</span>
-        </a>
-      
         <a class='tag' href="/tags/MybatisPlus/">
           <span class='name'>MybatisPlus</span>
         </a>
       
+        <a class='tag' href="/tags/Go/">
+          <span class='name'>Go</span>
+        </a>
+      
         <a class='tag' href="/tags/%E8%B7%A8%E5%9F%9F%E6%94%AF%E6%8C%81/">
           <span class='name'>跨域支持</span>
+        </a>
+      
+        <a class='tag' href="/tags/java/">
+          <span class='name'>java</span>
         </a>
       
         <a class='tag' href="/tags/%E5%9C%BA%E6%99%AF%E8%AE%BE%E8%AE%A1/">
@@ -301,14 +309,6 @@
           <span class='name'>nanobot</span>
         </a>
       
-        <a class='tag' href="/tags/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/">
-          <span class='name'>杂项笔记</span>
-        </a>
-      
-        <a class='tag' href="/tags/B%E6%A0%91/">
-          <span class='name'>B树</span>
-        </a>
-      
         <a class='tag' href="/tags/sql/">
           <span class='name'>sql</span>
         </a>
@@ -325,6 +325,14 @@
           <span class='name'>动态规划</span>
         </a>
       
+        <a class='tag' href="/tags/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/">
+          <span class='name'>杂项笔记</span>
+        </a>
+      
+        <a class='tag' href="/tags/B%E6%A0%91/">
+          <span class='name'>B树</span>
+        </a>
+      
         <a class='tag' href="/tags/ES/">
           <span class='name'>ES</span>
         </a>
@@ -333,36 +341,20 @@
           <span class='name'>Elasticsearch</span>
         </a>
       
-        <a class='tag' href="/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/">
-          <span class='name'>内网穿透</span>
-        </a>
-      
         <a class='tag' href="/tags/RabbitMQ/">
           <span class='name'>RabbitMQ</span>
         </a>
       
-        <a class='tag' href="/tags/%E6%A8%A1%E6%9D%BF%E5%BC%95%E6%93%8E/">
-          <span class='name'>模板引擎</span>
+        <a class='tag' href="/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/">
+          <span class='name'>内网穿透</span>
         </a>
       
         <a class='tag' href="/tags/RAG/">
           <span class='name'>RAG</span>
         </a>
       
-        <a class='tag' href="/tags/AI%E5%AE%89%E5%85%A8/">
-          <span class='name'>AI安全</span>
-        </a>
-      
-        <a class='tag' href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">
-          <span class='name'>强化学习</span>
-        </a>
-      
-        <a class='tag' href="/tags/GRPO/">
-          <span class='name'>GRPO</span>
-        </a>
-      
-        <a class='tag' href="/tags/%E5%86%85%E5%AE%B9%E5%AE%A1%E6%A0%B8/">
-          <span class='name'>内容审核</span>
+        <a class='tag' href="/tags/%E6%A8%A1%E6%9D%BF%E5%BC%95%E6%93%8E/">
+          <span class='name'>模板引擎</span>
         </a>
       
     </article>
@@ -693,18 +685,12 @@
 
 <script type="text/javascript">
   const applyTheme = (theme) => {
-    if (theme === 'auto') {
-      document.documentElement.removeAttribute('data-theme')
-    } else {
-      document.documentElement.setAttribute('data-theme', theme)
-    }
-
+    document.documentElement.setAttribute('data-theme', theme)
     applyThemeToGiscus(theme)
+    updateThemeToggleButton(theme)
   }
 
   const applyThemeToGiscus = (theme) => {
-    theme = theme === 'auto' ? 'preferred_color_scheme' : theme
-
     const cmt = document.getElementById('giscus')
     if (cmt) {
       // This works before giscus load.
@@ -721,41 +707,52 @@
   }
 
   const switchTheme = () => {
-    // light -> dark -> auto -> light -> ...
     const currentTheme = document.documentElement.getAttribute('data-theme')
-    let newTheme;
-    switch (currentTheme) {
-      case 'light':
-        newTheme = 'dark'
-        break
-      case 'dark':
-        newTheme = 'auto'
-        break
-      default:
-        newTheme = 'light'
-    }
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark'
     applyTheme(newTheme)
     window.localStorage.setItem('Stellar.theme', newTheme)
-    utils.dark.mode = newTheme === 'auto' ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : newTheme;
+    window.localStorage.setItem('Stellar.theme.manual', 'true')
+    utils.dark.mode = newTheme;
     utils.dark.method.toggle.start();
 
     const messages = {
       light: `切换到浅色模式`,
       dark: `切换到深色模式`,
-      auto: `切换到跟随系统配色`,
     }
     hud?.toast?.(messages[newTheme])
   }
 
+  const updateThemeToggleButton = (theme) => {
+    const btn = document.querySelector('.theme-toggle-button')
+    if (!btn) return
+    const isDark = theme === 'dark'
+    btn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式')
+    btn.setAttribute('title', isDark ? '切换到浅色模式' : '切换到深色模式')
+    btn.innerHTML = isDark ? '<span class="theme-toggle-icon sun">☀</span>' : '<span class="theme-toggle-icon moon">☾</span>'
+  }
+
+  const mountThemeToggleButton = () => {
+    if (document.querySelector('.theme-toggle-button')) return
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'theme-toggle-button'
+    btn.addEventListener('click', switchTheme)
+    document.body.appendChild(btn)
+    updateThemeToggleButton(document.documentElement.getAttribute('data-theme') || 'dark')
+  }
+
   (() => {
-    // Apply user's preferred theme, if any.
     const theme = window.localStorage.getItem('Stellar.theme')
-    if (theme !== null) {
-      applyTheme(theme)
-    } else {
-      utils.dark.mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
+    const hasManualTheme = window.localStorage.getItem('Stellar.theme.manual') === 'true'
+    const initialTheme = hasManualTheme && (theme === 'light' || theme === 'dark') ? theme : 'dark'
+    applyTheme(initialTheme)
+    utils.dark.mode = initialTheme;
     utils.dark.method.toggle.start();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountThemeToggleButton)
+    } else {
+      mountThemeToggleButton()
+    }
   })()
 </script>
 

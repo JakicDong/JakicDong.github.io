@@ -3,15 +3,15 @@ $(document).ready(function() {
     let currentMonth = new Date().getMonth();
     let checkInDates = {};
 
-    // 监听系统主题变化
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    function handleThemeChange(e) {
-        $('body').toggleClass('dark-mode', e.matches);
-        // 重新生成所有打卡表
+    // 跟随站点右上角主题按钮，不再跟随系统主题。
+    function syncCheckInTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        $('body').toggleClass('dark-mode', isDark);
         generateAllCalendars(checkInDates);
     }
-    mediaQuery.addListener(handleThemeChange);
-    handleThemeChange(mediaQuery);
+    const themeObserver = new MutationObserver(syncCheckInTheme);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    syncCheckInTheme();
 
     // 获取归档日期和数量
     $.get('/archives', function(data) {

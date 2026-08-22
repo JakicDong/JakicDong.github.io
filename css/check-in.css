@@ -1,29 +1,27 @@
 :root {
-    --bg-color: #ffffff;
-    --text-color: #333333;
+    --bg-color: rgba(253, 251, 255, 0.92);
+    --text-color: #273244;
     --day-bg: #ffffff;
-    --day-border: #ddd;
-    --checked-bg: #1976D2;  /* 蓝色 - 已打卡背景 */
-    /* 将浅紫色块文字颜色设置为黑色 */
-    --single-archive-bg: #42A5F5;  /* 浅蓝色 - 单篇文章背景 */
-    --single-archive-text: black;
-    /* 将深紫色块文字颜色设置为黑色 */
-    --multiple-archives-bg: #0D47A1;  /* 深蓝色 - 多篇文章背景 */
-    --multiple-archives-text: black;
-    --checked-text: white;
+    --day-border: #cfc4de;
+    --checked-bg: #b9a6d5;
+    --single-archive-bg: #c8b7df;
+    --single-archive-text: #2e2540;
+    --multiple-archives-bg: #8066a6;
+    --multiple-archives-text: #ffffff;
+    --checked-text: #2e2540;
 }
 
 .dark-mode {
-    --bg-color: #1a1a1a;
-    --text-color: #ffffff;
-    --day-bg: #2d2d2d;
-    --day-border: #444;
-    --checked-bg: #42A5F5;  /* 暗色模式下的蓝色 */
-    --checked-text: black;
-    --single-archive-bg: #64B5F6;  /* 暗色模式下的浅蓝色 */
-    --single-archive-text: black;
-    --multiple-archives-bg: #1976D2;  /* 暗色模式下的深蓝色 */
-    --multiple-archives-text: black;
+    --bg-color: #241d2f;
+    --text-color: #f4effc;
+    --day-bg: #30283b;
+    --day-border: #5b4b70;
+    --checked-bg: #9f82c5;
+    --checked-text: #1f1729;
+    --single-archive-bg: #b197d3;
+    --single-archive-text: #1f1729;
+    --multiple-archives-bg: #d6c3ef;
+    --multiple-archives-text: #1f1729;
 }
 
 /* 添加在最前面 */
@@ -39,7 +37,8 @@
     margin: 20px auto;
     padding: 20px;
     border-radius: 8px;
-    background-color: var(--bg-color);
+    background: linear-gradient(180deg, rgba(253, 251, 255, 0.94), rgba(247, 244, 252, 0.86));
+    border: 1px solid rgba(139, 116, 180, 0.16);
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
 }
@@ -50,12 +49,19 @@
     margin: 20px auto;
     padding: 20px;
     border-radius: 8px;
-    background-color: var(--bg-color);
+    background: linear-gradient(180deg, rgba(253, 251, 255, 0.94), rgba(247, 244, 252, 0.86));
+    border: 1px solid rgba(139, 116, 180, 0.16);
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+}
+
+.dark-mode #check-in-calendar,
+.dark-mode #annual-check-in-calendar {
+    background: linear-gradient(180deg, rgba(43, 35, 56, 0.96), rgba(33, 27, 43, 0.94));
+    border-color: rgba(178, 151, 211, 0.18);
 }
 
 /* 日历头部 - 主日历和年度日历共用 */
@@ -94,7 +100,13 @@
     margin-bottom: 10px;
     margin-left: -6px;
     gap: 1px;
-    color: #1976D2;  /* 蓝色 - 星期名称颜色 */
+    color: #77628f;
+}
+
+.dark-mode .calendar-weekdays,
+.dark-mode .sidebar-check-in .calendar-weekdays,
+.dark-mode .annual-month-weekdays {
+    color: #c9b7df;
 }
 
 .calendar-weekdays div,
@@ -151,6 +163,7 @@
     box-sizing: border-box;
     transition: background-color 0.3s;
     cursor: pointer;
+    color: #5c526c;
 }
 
 /* 主日历日期格子特定样式 */
@@ -204,6 +217,7 @@
 .annual-month-day.single-archive {
     background-color: var(--single-archive-bg);
     color: var(--single-archive-text);
+    border-color: #ad98cb;
 }
 
 .calendar-day.multiple-archives,
@@ -211,6 +225,7 @@
 .annual-month-day.multiple-archives {
     background-color: var(--multiple-archives-bg);
     color: var(--multiple-archives-text);
+    border-color: #735895;
 }
 
 /* 悬停效果 */
@@ -219,7 +234,7 @@
 }
 
 .dark-mode .calendar-day:hover {
-    background-color: #444;
+    background-color: #463852;
 }
 
 /* 月份选择器 */
@@ -271,7 +286,11 @@
     font-family: inherit; /* 继承父元素字体 */
     font-weight: bold;
     margin-bottom: 8px;
-    color: #1976D2;  /* 蓝色 - 侧边栏日历头部颜色 */
+    color: #77628f;
+}
+
+.dark-mode .sidebar-check-in .calendar-header {
+    color: #c9b7df;
 }
 
 .sidebar-check-in .month-selector select {
