@@ -1,5 +1,5 @@
 
-<!DOCTYPE html><html lang="zh-CN">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -13,14 +13,14 @@
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
   <meta name="HandheldFriendly" content="True" >
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
   <meta name="theme-color" content="#f9fafb">
   <script>
     (() => {
       const savedTheme = window.localStorage.getItem('Stellar.theme')
       const hasManualTheme = window.localStorage.getItem('Stellar.theme.manual') === 'true'
-      const theme = hasManualTheme && (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark'
+      const theme = hasManualTheme && (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'light'
       document.documentElement.setAttribute('data-theme', theme)
     })()
   </script>
@@ -55,168 +55,2039 @@
   
 
   
+  <link rel="stylesheet" href="/css/check-in.css">
+  <link rel="stylesheet" href="/css/docs.css">
 <!-- hexo injector head_end start --><script src="./func.js"></script><!-- hexo injector head_end end --></head>
-<link rel="stylesheet" href="/css/check-in.css"><body>
+<body>
+<header class="doc-header">
+  <div class="doc-header-inner">
+    <div class="doc-header-left">
+      <button type="button" class="doc-icon-btn doc-menu-btn" onclick="sidebar.leftbar()" aria-label="打开文档目录" title="目录">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+      <a class="doc-brand" href="/">
+        <span class="doc-brand-mark">J</span>
+        <span class="doc-brand-title">Jakic&#39;s Blog</span>
+        <span class="doc-brand-badge">DOCS</span>
+      </a>
+    </div>
+
+    <nav class="doc-header-nav" aria-label="主导航">
+      <a href="/" aria-current="page">知识库</a>
+      <a href="/categories/" >专题</a>
+      <a href="/categories/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0/" >学习日记</a>
+      <a href="/archives/" >归档</a>
+      <a href="/check-in/" >打卡墙</a>
+    </nav>
+
+    <div class="doc-header-actions">
+      <button type="button" class="doc-search-trigger" id="doc-search-trigger" aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="doc-search-trigger-text">搜索文档...</span>
+        <kbd class="doc-kbd">⌘K</kbd>
+      </button>
+      <a class="doc-icon-btn" href="https://github.com/JakicDong" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <button type="button" class="doc-icon-btn theme-toggle-button" id="doc-theme-toggle" aria-label="切换深浅色模式" title="切换深浅色模式"></button>
+      
+    </div>
+  </div>
+</header>
+
 
 <div class="l_body index tech" id="start" layout="undefined" ><aside class="l_left"><div class="leftbar-container">
 
+<div class="doc-sidebar">
+  <!-- 1. 紧凑型博主身份栏 -->
+  <div class="doc-profile">
+    <a class="doc-profile-avatar" href="/2025/06/01/contact_author/" title="联系作者">
+      <img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://avatars.githubusercontent.com/u/130200522?v=4" alt="JakicDong" loading="lazy">
+    </a>
+    <div class="doc-profile-info">
+      <a class="doc-profile-name" href="/">Jakic&#39;s Blog</a>
+      <p class="doc-profile-motto">踏上取经路，比抵达灵山更重要</p>
+    </div>
+  </div>
 
-<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://avatars.githubusercontent.com/u/130200522?v=4" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></a><a class="title" href="/"><div class="main" ff="title">Jakic's Blog</div><div class="sub normal cap">学习生活记录</div><div class="sub hover cap" style="opacity:0"> 踏上取经路,比抵达灵山更重要</div></a></div></header>
-
-<div class="nav-area">
+  <!-- 2. 站内搜索 -->
+  <div class="doc-sidebar-search">
+    
 <div class="search-wrapper" id="search-wrapper"><form class="search-form"><a class="search-button" onclick="document.getElementById(&quot;search-input&quot;).focus();"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></a><input type="text" class="search-input" id="search-input" placeholder="站内搜索"></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div>
 
+  </div>
 
-<nav class="menu dis-select"><a class="nav-item active" title="博客首页" href="/" style="color:#1BCDFC"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"/><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"/></svg></a><a class="nav-item" title="打卡墙" href="/check-in" style="color:#1976D2"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M14.25 4.48v3.057c0 .111 0 .27.02.406a.936.936 0 0 0 .445.683a.96.96 0 0 0 .783.072c.13-.04.272-.108.378-.159L17 8.005l1.124.534c.106.05.248.119.378.16a.958.958 0 0 0 .783-.073a.936.936 0 0 0 .444-.683c.021-.136.021-.295.021-.406V3.031c.113-.005.224-.01.332-.013C21.154 2.98 22 3.86 22 4.933v11.21c0 1.112-.906 2.01-2.015 2.08c-.97.06-2.108.179-2.985.41c-1.082.286-1.99 1.068-3.373 1.436c-.626.167-1.324.257-1.627.323V5.174c.32-.079 1.382-.203 1.674-.371c.184-.107.377-.216.576-.323m5.478 8.338a.75.75 0 0 1-.546.91l-4 1a.75.75 0 0 1-.364-1.456l4-1a.75.75 0 0 1 .91.546" clip-rule="evenodd"/><path fill="currentColor" d="M18.25 3.151c-.62.073-1.23.18-1.75.336a8.2 8.2 0 0 0-.75.27v3.182l.75-.356l.008-.005a1.13 1.13 0 0 1 .492-.13c.047 0 .094.004.138.01c.175.029.315.1.354.12l.009.005l.749.356V3.647z"/><path fill="currentColor" d="M12 5.214c-.334-.064-1.057-.161-1.718-.339C8.938 4.515 8.05 3.765 7 3.487c-.887-.234-2.041-.352-3.018-.412C2.886 3.007 2 3.9 2 4.998v11.146c0 1.11.906 2.01 2.015 2.079c.97.06 2.108.179 2.985.41c.486.129 1.216.431 1.873.726c1.005.451 2.052.797 3.127 1.034z" opacity=".5"/><path fill="currentColor" d="M4.273 12.818a.75.75 0 0 1 .91-.545l4 1a.75.75 0 1 1-.365 1.455l-4-1a.75.75 0 0 1-.545-.91m.909-4.545a.75.75 0 1 0-.364 1.455l4 1a.75.75 0 0 0 .364-1.455z"/></svg></a><a class="nav-item" title="github" target="_blank" rel="noopener" href="https://github.com/JakicDong/" style="color:#1BCDFC"><svg height="32" aria-hidden="true" viewBox="0 0 24 24" version="1.1" width="32" data-view-component="true" class="octicon octicon-mark-github v-align-middle"> <path fill="#cccccc" d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"></path> </svg></a><a class="nav-item" title="力扣" target="_blank" rel="noopener" href="https://leetcode.cn/u/dong7/" style="color:#3DC550"><svg width="59" height="22" viewBox="0 0 59 22" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-full w-auto max-w-none"> <path fill-rule="evenodd" clip-rule="evenodd" d="M27.8226 17.4752C28.3202 16.1443 28.7218 14.5458 28.9859 12.6607C29.1277 11.6491 29.2845 10.1658 29.4568 8.20813H35.2561C35.2637 8.20813 35.2713 8.20828 35.2789 8.20857C35.6071 8.22119 35.8628 8.49743 35.8502 8.82558L35.4996 17.9427C35.4873 18.262 35.2249 18.5144 34.9054 18.5144H33.2974C32.8595 18.5144 32.5046 18.8694 32.5046 19.3072C32.5046 19.7451 32.8595 20.1 33.2974 20.1H35.4776C36.3533 20.1 37.0631 19.3901 37.0631 18.5144L37.4595 8.20813C37.4595 7.33244 36.7497 6.62254 35.874 6.62254H29.5913C29.671 5.65054 29.7537 4.58575 29.8394 3.42794C29.8718 2.99129 29.544 2.61109 29.1074 2.57874C28.6707 2.54639 28.2905 2.87414 28.2582 3.3108C28.1689 4.51669 28.0829 5.62069 28.0004 6.62254H25.3695C24.9316 6.62254 24.5767 6.97749 24.5767 7.41534C24.5767 7.85318 24.9316 8.20813 25.3695 8.20813H27.8651C27.7 10.07 27.5501 11.4816 27.4157 12.4407C27.1674 14.2124 26.7941 15.6986 26.3374 16.9199C26.0981 17.5599 25.8527 18.0822 25.6163 18.4944C25.5366 18.6333 25.4649 18.7474 25.4029 18.8378C25.3703 18.8853 25.3512 18.9109 25.3475 18.9155C25.0722 19.256 25.1252 19.7552 25.4657 20.0305C25.8062 20.3057 26.3054 20.2528 26.5806 19.9123C26.6737 19.7971 26.8159 19.5898 26.9917 19.2833C27.271 18.7963 27.5531 18.1959 27.8226 17.4752ZM48.5586 17.3184V7.72969H55.6831C56.3474 7.72969 56.883 8.26047 56.883 8.9117V16.4576C56.883 17.1088 56.3474 17.6396 55.6831 17.6396H53.3916C52.7274 17.6396 52.1918 17.1088 52.1918 16.4576V10.1081C52.1918 9.67022 51.8369 9.31528 51.399 9.31528C50.9612 9.31528 50.6062 9.67022 50.6062 10.1081V16.4576C50.6062 17.9877 51.8548 19.2252 53.3916 19.2252H55.6831C57.2199 19.2252 58.4686 17.9877 58.4686 16.4576V8.9117C58.4686 7.38157 57.2199 6.14411 55.6831 6.14411H48.5586V3.76573C48.5586 3.32788 48.2037 2.97294 47.7658 2.97294C47.328 2.97294 46.9731 3.32788 46.9731 3.76573V6.14411H44.1983C43.7604 6.14411 43.4055 6.49905 43.4055 6.9369C43.4055 7.37475 43.7604 7.72969 44.1983 7.72969H46.9731V12.465L44.3002 13.5341C43.8937 13.6968 43.696 14.1581 43.8586 14.5647C44.0212 14.9712 44.4826 15.1689 44.8891 15.0063L46.9731 14.1727V17.3184C46.9731 18.3666 46.0906 19.2252 44.9911 19.2252C44.5532 19.2252 44.1983 19.5801 44.1983 20.018C44.1983 20.4558 44.5532 20.8108 44.9911 20.8108C46.9567 20.8108 48.5586 19.2522 48.5586 17.3184Z" fill="white"></path> <path d="M13.3797 16.4636C13.874 15.9701 14.674 15.9714 15.1667 16.4665C15.6593 16.9616 15.6581 17.7631 15.1638 18.2566L12.9691 20.4481C10.9443 22.4699 7.64261 22.4992 5.58369 20.5162C5.57179 20.5048 4.655 19.6058 1.63058 16.6402C-0.381491 14.6673 -0.581941 11.5104 1.31147 9.4831L4.84172 5.7031C6.7209 3.69085 10.1849 3.47093 12.3335 5.20847L15.5398 7.80152C16.0828 8.24065 16.1676 9.03757 15.7292 9.58151C15.2909 10.1254 14.4953 10.2104 13.9523 9.77127L10.746 7.17824C9.62238 6.26954 7.65677 6.39434 6.68718 7.43259L3.15688 11.2126C2.23512 12.1996 2.33607 13.7895 3.39833 14.8311C5.61922 17.0088 7.33084 18.6871 7.33282 18.689C8.40324 19.72 10.134 19.7046 11.185 18.6551L13.3797 16.4636Z" fill="#FFA116"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M8.04824 14.2706C7.35039 14.2706 6.78467 13.7039 6.78467 13.0048C6.78467 12.3057 7.35039 11.739 8.04824 11.739H17.3671C18.0649 11.739 18.6306 12.3057 18.6306 13.0048C18.6306 13.7039 18.0649 14.2706 17.3671 14.2706H8.04824Z" fill="#B3B3B3"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M9.79343 0.401024C10.2702 -0.109469 11.0698 -0.136141 11.5794 0.34145C12.089 0.819042 12.1156 1.62004 11.6389 2.13054L3.15692 11.2126C2.23513 12.1995 2.33608 13.7894 3.39827 14.831L7.31536 18.6721C7.81405 19.1611 7.82258 19.9625 7.33442 20.4621C6.84626 20.9616 6.04626 20.9702 5.54757 20.4812L1.63046 16.6401C-0.381492 14.6671 -0.581942 11.5102 1.31155 9.48305L9.79343 0.401024Z" fill="white"></path> </svg></a><a class="nav-item" title="知识星球" target="_blank" rel="noopener" href="https://wx.zsxq.com/" style="color:#3DC550"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M20 12a8 8 0 1 1-16 0a8 8 0 0 1 16 0" opacity=".5"/><path fill="currentColor" d="M17.712 5.453c1.047-.193 2.006-.259 2.797-.152c.77.103 1.536.393 1.956 1.064c.446.714.312 1.542-.012 2.258c-.33.728-.918 1.499-1.672 2.268c-1.516 1.547-3.836 3.226-6.597 4.697c-2.763 1.472-5.495 2.484-7.694 2.92c-1.095.217-2.098.299-2.923.201c-.8-.095-1.6-.383-2.032-1.075c-.47-.752-.296-1.63.07-2.379c.375-.768 1.032-1.586 1.872-2.403L4 12.416c0 .219.083.71.168 1.146c.045.23.09.444.123.596c-.652.666-1.098 1.263-1.339 1.756c-.277.567-.208.825-.145.925c.072.116.305.305.937.38c.609.073 1.44.018 2.455-.183c2.02-.4 4.613-1.351 7.28-2.772c2.667-1.42 4.85-3.015 6.23-4.423c.694-.707 1.15-1.334 1.377-1.836c.233-.515.167-.75.107-.844c-.07-.112-.289-.294-.883-.374c-.542-.072-1.272-.041-2.163.112L16.87 5.656c.338-.101.658-.17.842-.203"/></svg></a><a class="nav-item" title="联系我" href="https://jakicdong.github.io/2025/06/01/contact_author/" style="color:#F44336"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="m13.629 20.472l-.542.916c-.483.816-1.69.816-2.174 0l-.542-.916c-.42-.71-.63-1.066-.968-1.262c-.338-.197-.763-.204-1.613-.219c-1.256-.021-2.043-.098-2.703-.372a5 5 0 0 1-2.706-2.706C2 14.995 2 13.83 2 11.5v-1c0-3.273 0-4.91.737-6.112a5 5 0 0 1 1.65-1.651C5.59 2 7.228 2 10.5 2h3c3.273 0 4.91 0 6.113.737a5 5 0 0 1 1.65 1.65C22 5.59 22 7.228 22 10.5v1c0 2.33 0 3.495-.38 4.413a5 5 0 0 1-2.707 2.706c-.66.274-1.447.35-2.703.372c-.85.015-1.275.022-1.613.219c-.338.196-.548.551-.968 1.262" opacity=".5"/><path fill="currentColor" d="M10.99 14.308c-1.327-.978-3.49-2.84-3.49-4.593c0-2.677 2.475-3.677 4.5-1.609c2.025-2.068 4.5-1.068 4.5 1.609c0 1.752-2.163 3.615-3.49 4.593c-.454.335-.681.502-1.01.502c-.329 0-.556-.167-1.01-.502"/></svg></a></nav>
-</div>
-<div class="sidebar-check-in">
-    <div id="sidebar-check-in-calendar"></div>
-</div>
-<div class="widgets">
-<widget class="widget-wrapper slide-up post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2025/06/06/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.6%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><span class="title">2025.6.6学习日记</span></a><a class="item title" href="/2026/05/07/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B42%E6%9C%88/2026.5.7%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><span class="title">2026.5.7学习日记</span></a><a class="item title" href="/2026/03/23/nanobot-deep-dive/"><span class="title">用 1% 的代码实现 AI Agent 框架的全部灵魂—— nanobot 深度解析</span></a><a class="item title" href="/2026/03/14/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/k%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91-%E7%9F%A9%E9%98%B5%E5%BF%AB%E9%80%9F%E5%B9%82/"><span class="title">k-斐波那契数列与矩阵快速幂</span></a><a class="item title" href="/2025/10/24/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/%E7%83%AD%E7%82%B9%E7%9F%A5%E8%AF%86%E7%82%B9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><span class="title">🔥热点知识点学习笔记</span></a><a class="item title" href="/2025/06/04/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/%E6%8A%80%E6%9C%AF%E6%B4%BE%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/"><span class="title">技术派项目笔记</span></a><a class="item title" href="/2026/02/24/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E7%A8%8B%E5%BA%8F%E5%91%98%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E5%9C%B0%E9%97%AE%E9%97%AE%E9%A2%98/"><span class="title">程序员如何优雅地问问题</span></a><a class="item title" href="/2025/06/06/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E5%B8%B8%E7%94%A8%E7%BB%84%E5%90%88%E9%94%AE%E8%AE%B0%E5%BD%95/"><span class="title">常用组合键记录</span></a><a class="item title" href="/2025/06/02/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/"><span class="title">个人博客搭建指南</span></a><a class="item title" href="/2025/08/01/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Java%E9%9B%86%E5%90%88%E6%A1%86%E6%9E%B6%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><span class="title">Java集合框架学习笔记</span></a></div></widget>
+  <!-- 3. 原有主导航快捷入口（文档风克制化） -->
+  
+  <div class="doc-menubar" aria-label="快捷入口">
+    
+    <a class="doc-menubar-item is-active"
+       href="/"
+       >
+      <span class="doc-menubar-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"/><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"/></svg></span>
+      <span class="doc-menubar-label">博客首页</span>
+    </a>
+    
+    <a class="doc-menubar-item"
+       href="/check-in"
+       >
+      <span class="doc-menubar-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M14.25 4.48v3.057c0 .111 0 .27.02.406a.936.936 0 0 0 .445.683a.96.96 0 0 0 .783.072c.13-.04.272-.108.378-.159L17 8.005l1.124.534c.106.05.248.119.378.16a.958.958 0 0 0 .783-.073a.936.936 0 0 0 .444-.683c.021-.136.021-.295.021-.406V3.031c.113-.005.224-.01.332-.013C21.154 2.98 22 3.86 22 4.933v11.21c0 1.112-.906 2.01-2.015 2.08c-.97.06-2.108.179-2.985.41c-1.082.286-1.99 1.068-3.373 1.436c-.626.167-1.324.257-1.627.323V5.174c.32-.079 1.382-.203 1.674-.371c.184-.107.377-.216.576-.323m5.478 8.338a.75.75 0 0 1-.546.91l-4 1a.75.75 0 0 1-.364-1.456l4-1a.75.75 0 0 1 .91.546" clip-rule="evenodd"/><path fill="currentColor" d="M18.25 3.151c-.62.073-1.23.18-1.75.336a8.2 8.2 0 0 0-.75.27v3.182l.75-.356l.008-.005a1.13 1.13 0 0 1 .492-.13c.047 0 .094.004.138.01c.175.029.315.1.354.12l.009.005l.749.356V3.647z"/><path fill="currentColor" d="M12 5.214c-.334-.064-1.057-.161-1.718-.339C8.938 4.515 8.05 3.765 7 3.487c-.887-.234-2.041-.352-3.018-.412C2.886 3.007 2 3.9 2 4.998v11.146c0 1.11.906 2.01 2.015 2.079c.97.06 2.108.179 2.985.41c.486.129 1.216.431 1.873.726c1.005.451 2.052.797 3.127 1.034z" opacity=".5"/><path fill="currentColor" d="M4.273 12.818a.75.75 0 0 1 .91-.545l4 1a.75.75 0 1 1-.365 1.455l-4-1a.75.75 0 0 1-.545-.91m.909-4.545a.75.75 0 1 0-.364 1.455l4 1a.75.75 0 0 0 .364-1.455z"/></svg></span>
+      <span class="doc-menubar-label">打卡墙</span>
+    </a>
+    
+    <a class="doc-menubar-item"
+       href="https://github.com/JakicDong/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="doc-menubar-icon" aria-hidden="true"><svg height="32" aria-hidden="true" viewBox="0 0 24 24" version="1.1" width="32" data-view-component="true" class="octicon octicon-mark-github v-align-middle"> <path fill="#cccccc" d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"></path> </svg></span>
+      <span class="doc-menubar-label">github</span>
+    </a>
+    
+    <a class="doc-menubar-item"
+       href="https://leetcode.cn/u/dong7/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="doc-menubar-icon" aria-hidden="true"><svg width="59" height="22" viewBox="0 0 59 22" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-full w-auto max-w-none"> <path fill-rule="evenodd" clip-rule="evenodd" d="M27.8226 17.4752C28.3202 16.1443 28.7218 14.5458 28.9859 12.6607C29.1277 11.6491 29.2845 10.1658 29.4568 8.20813H35.2561C35.2637 8.20813 35.2713 8.20828 35.2789 8.20857C35.6071 8.22119 35.8628 8.49743 35.8502 8.82558L35.4996 17.9427C35.4873 18.262 35.2249 18.5144 34.9054 18.5144H33.2974C32.8595 18.5144 32.5046 18.8694 32.5046 19.3072C32.5046 19.7451 32.8595 20.1 33.2974 20.1H35.4776C36.3533 20.1 37.0631 19.3901 37.0631 18.5144L37.4595 8.20813C37.4595 7.33244 36.7497 6.62254 35.874 6.62254H29.5913C29.671 5.65054 29.7537 4.58575 29.8394 3.42794C29.8718 2.99129 29.544 2.61109 29.1074 2.57874C28.6707 2.54639 28.2905 2.87414 28.2582 3.3108C28.1689 4.51669 28.0829 5.62069 28.0004 6.62254H25.3695C24.9316 6.62254 24.5767 6.97749 24.5767 7.41534C24.5767 7.85318 24.9316 8.20813 25.3695 8.20813H27.8651C27.7 10.07 27.5501 11.4816 27.4157 12.4407C27.1674 14.2124 26.7941 15.6986 26.3374 16.9199C26.0981 17.5599 25.8527 18.0822 25.6163 18.4944C25.5366 18.6333 25.4649 18.7474 25.4029 18.8378C25.3703 18.8853 25.3512 18.9109 25.3475 18.9155C25.0722 19.256 25.1252 19.7552 25.4657 20.0305C25.8062 20.3057 26.3054 20.2528 26.5806 19.9123C26.6737 19.7971 26.8159 19.5898 26.9917 19.2833C27.271 18.7963 27.5531 18.1959 27.8226 17.4752ZM48.5586 17.3184V7.72969H55.6831C56.3474 7.72969 56.883 8.26047 56.883 8.9117V16.4576C56.883 17.1088 56.3474 17.6396 55.6831 17.6396H53.3916C52.7274 17.6396 52.1918 17.1088 52.1918 16.4576V10.1081C52.1918 9.67022 51.8369 9.31528 51.399 9.31528C50.9612 9.31528 50.6062 9.67022 50.6062 10.1081V16.4576C50.6062 17.9877 51.8548 19.2252 53.3916 19.2252H55.6831C57.2199 19.2252 58.4686 17.9877 58.4686 16.4576V8.9117C58.4686 7.38157 57.2199 6.14411 55.6831 6.14411H48.5586V3.76573C48.5586 3.32788 48.2037 2.97294 47.7658 2.97294C47.328 2.97294 46.9731 3.32788 46.9731 3.76573V6.14411H44.1983C43.7604 6.14411 43.4055 6.49905 43.4055 6.9369C43.4055 7.37475 43.7604 7.72969 44.1983 7.72969H46.9731V12.465L44.3002 13.5341C43.8937 13.6968 43.696 14.1581 43.8586 14.5647C44.0212 14.9712 44.4826 15.1689 44.8891 15.0063L46.9731 14.1727V17.3184C46.9731 18.3666 46.0906 19.2252 44.9911 19.2252C44.5532 19.2252 44.1983 19.5801 44.1983 20.018C44.1983 20.4558 44.5532 20.8108 44.9911 20.8108C46.9567 20.8108 48.5586 19.2522 48.5586 17.3184Z" fill="white"></path> <path d="M13.3797 16.4636C13.874 15.9701 14.674 15.9714 15.1667 16.4665C15.6593 16.9616 15.6581 17.7631 15.1638 18.2566L12.9691 20.4481C10.9443 22.4699 7.64261 22.4992 5.58369 20.5162C5.57179 20.5048 4.655 19.6058 1.63058 16.6402C-0.381491 14.6673 -0.581941 11.5104 1.31147 9.4831L4.84172 5.7031C6.7209 3.69085 10.1849 3.47093 12.3335 5.20847L15.5398 7.80152C16.0828 8.24065 16.1676 9.03757 15.7292 9.58151C15.2909 10.1254 14.4953 10.2104 13.9523 9.77127L10.746 7.17824C9.62238 6.26954 7.65677 6.39434 6.68718 7.43259L3.15688 11.2126C2.23512 12.1996 2.33607 13.7895 3.39833 14.8311C5.61922 17.0088 7.33084 18.6871 7.33282 18.689C8.40324 19.72 10.134 19.7046 11.185 18.6551L13.3797 16.4636Z" fill="#FFA116"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M8.04824 14.2706C7.35039 14.2706 6.78467 13.7039 6.78467 13.0048C6.78467 12.3057 7.35039 11.739 8.04824 11.739H17.3671C18.0649 11.739 18.6306 12.3057 18.6306 13.0048C18.6306 13.7039 18.0649 14.2706 17.3671 14.2706H8.04824Z" fill="#B3B3B3"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M9.79343 0.401024C10.2702 -0.109469 11.0698 -0.136141 11.5794 0.34145C12.089 0.819042 12.1156 1.62004 11.6389 2.13054L3.15692 11.2126C2.23513 12.1995 2.33608 13.7894 3.39827 14.831L7.31536 18.6721C7.81405 19.1611 7.82258 19.9625 7.33442 20.4621C6.84626 20.9616 6.04626 20.9702 5.54757 20.4812L1.63046 16.6401C-0.381492 14.6671 -0.581942 11.5102 1.31155 9.48305L9.79343 0.401024Z" fill="white"></path> </svg></span>
+      <span class="doc-menubar-label">力扣</span>
+    </a>
+    
+    <a class="doc-menubar-item"
+       href="https://wx.zsxq.com/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="doc-menubar-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M20 12a8 8 0 1 1-16 0a8 8 0 0 1 16 0" opacity=".5"/><path fill="currentColor" d="M17.712 5.453c1.047-.193 2.006-.259 2.797-.152c.77.103 1.536.393 1.956 1.064c.446.714.312 1.542-.012 2.258c-.33.728-.918 1.499-1.672 2.268c-1.516 1.547-3.836 3.226-6.597 4.697c-2.763 1.472-5.495 2.484-7.694 2.92c-1.095.217-2.098.299-2.923.201c-.8-.095-1.6-.383-2.032-1.075c-.47-.752-.296-1.63.07-2.379c.375-.768 1.032-1.586 1.872-2.403L4 12.416c0 .219.083.71.168 1.146c.045.23.09.444.123.596c-.652.666-1.098 1.263-1.339 1.756c-.277.567-.208.825-.145.925c.072.116.305.305.937.38c.609.073 1.44.018 2.455-.183c2.02-.4 4.613-1.351 7.28-2.772c2.667-1.42 4.85-3.015 6.23-4.423c.694-.707 1.15-1.334 1.377-1.836c.233-.515.167-.75.107-.844c-.07-.112-.289-.294-.883-.374c-.542-.072-1.272-.041-2.163.112L16.87 5.656c.338-.101.658-.17.842-.203"/></svg></span>
+      <span class="doc-menubar-label">知识星球</span>
+    </a>
+    
+    <a class="doc-menubar-item"
+       href="/2025/06/01/contact_author/"
+       >
+      <span class="doc-menubar-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="m13.629 20.472l-.542.916c-.483.816-1.69.816-2.174 0l-.542-.916c-.42-.71-.63-1.066-.968-1.262c-.338-.197-.763-.204-1.613-.219c-1.256-.021-2.043-.098-2.703-.372a5 5 0 0 1-2.706-2.706C2 14.995 2 13.83 2 11.5v-1c0-3.273 0-4.91.737-6.112a5 5 0 0 1 1.65-1.651C5.59 2 7.228 2 10.5 2h3c3.273 0 4.91 0 6.113.737a5 5 0 0 1 1.65 1.65C22 5.59 22 7.228 22 10.5v1c0 2.33 0 3.495-.38 4.413a5 5 0 0 1-2.707 2.706c-.66.274-1.447.35-2.703.372c-.85.015-1.275.022-1.613.219c-.338.196-.548.551-.968 1.262" opacity=".5"/><path fill="currentColor" d="M10.99 14.308c-1.327-.978-3.49-2.84-3.49-4.593c0-2.677 2.475-3.677 4.5-1.609c2.025-2.068 4.5-1.068 4.5 1.609c0 1.752-2.163 3.615-3.49 4.593c-.454.335-.681.502-1.01.502c-.329 0-.556-.167-1.01-.502"/></svg></span>
+      <span class="doc-menubar-label">联系我</span>
+    </a>
+    
+  </div>
+  
+
+  <!-- 4. 侧边栏小打卡墙（默认展开，可折叠） -->
+  <details class="doc-checkin-card" open>
+    <summary class="doc-checkin-card-head">
+      <span class="doc-tree-chevron" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+      </span>
+      <span class="doc-checkin-card-title">本月打卡</span>
+      <a class="doc-checkin-card-link" href="/check-in/" onclick="event.stopPropagation()">年度墙 ↗</a>
+    </summary>
+    <div class="sidebar-check-in">
+      <div id="sidebar-check-in-calendar"></div>
+    </div>
+  </details>
+
+  <!-- 5. 文档树目录 -->
+  <nav class="doc-tree" aria-label="文档目录">
+    <div class="doc-tree-section">
+      <div class="doc-tree-section-label">技术知识库</div>
+      
+      <details class="doc-tree-group" open>
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">Java问答笔记</span>
+          <span class="doc-tree-count">19</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/24/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/%E7%83%AD%E7%82%B9%E7%9F%A5%E8%AF%86%E7%82%B9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="🔥热点知识点学习笔记" >
+              <span class="doc-tree-link-text">🔥热点知识点学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/23/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Java%E5%9C%BA%E6%99%AF%E8%AE%BE%E8%AE%A1%E9%A2%98%E7%9B%AE%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="场景设计学习笔记" >
+              <span class="doc-tree-link-text">场景设计学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/25/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Elasticsearch%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Elasticsearch学习笔记" >
+              <span class="doc-tree-link-text">Elasticsearch学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/22/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Spring%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0(%E7%AC%AC%E4%BA%8C%E7%89%88)/" title="Spring学习笔记(第二版)" >
+              <span class="doc-tree-link-text">Spring学习笔记(第二版)</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/10/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/JVM%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="JVM学习笔记" >
+              <span class="doc-tree-link-text">JVM学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/29/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Linux%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Linux学习笔记" >
+              <span class="doc-tree-link-text">Linux学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/29/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/MyBatis%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="MyBatis学习笔记" >
+              <span class="doc-tree-link-text">MyBatis学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/29/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="微服务学习笔记" >
+              <span class="doc-tree-link-text">微服务学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/29/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="操作系统学习笔记" >
+              <span class="doc-tree-link-text">操作系统学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/29/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/RocketMQ%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="RocketMQ学习笔记" >
+              <span class="doc-tree-link-text">RocketMQ学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/29/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/%E5%88%86%E5%B8%83%E5%BC%8F%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="分布式学习笔记" >
+              <span class="doc-tree-link-text">分布式学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/29/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="设计模式学习笔记" >
+              <span class="doc-tree-link-text">设计模式学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/08/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Java%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Java并发编程学习笔记" >
+              <span class="doc-tree-link-text">Java并发编程学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/01/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Java%E9%9B%86%E5%90%88%E6%A1%86%E6%9E%B6%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Java集合框架学习笔记" >
+              <span class="doc-tree-link-text">Java集合框架学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/22/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/JavaSE%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="JavaSE学习笔记" >
+              <span class="doc-tree-link-text">JavaSE学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/22/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Redis%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Redis学习笔记" >
+              <span class="doc-tree-link-text">Redis学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/14/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="计算机网络学习笔记" >
+              <span class="doc-tree-link-text">计算机网络学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/12/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Spring%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Spring学习笔记" >
+              <span class="doc-tree-link-text">Spring学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/10/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Mysql%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Mysql学习笔记" >
+              <span class="doc-tree-link-text">Mysql学习笔记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">基础笔记</span>
+          <span class="doc-tree-count">6</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/09/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/%E8%B7%A8%E5%9F%9F%E6%94%AF%E6%8C%81%E7%AC%94%E8%AE%B0/" title="跨域支持笔记" >
+              <span class="doc-tree-link-text">跨域支持笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/09/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/MybatisPlus%E7%AC%94%E8%AE%B0/" title="MybatisPlus笔记" >
+              <span class="doc-tree-link-text">MybatisPlus笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/10/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/Java%E9%9B%86%E5%90%88%E6%A1%86%E6%9E%B6%E7%AC%94%E8%AE%B0/" title="Java集合框架笔记" >
+              <span class="doc-tree-link-text">Java集合框架笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/09/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/JVM%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="JVM学习笔记" >
+              <span class="doc-tree-link-text">JVM学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/07/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/Java%E5%B9%B6%E5%8F%91%E7%AF%87/" title="Java并发篇" >
+              <span class="doc-tree-link-text">Java并发篇</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/06/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/java30%E5%A4%A9%E7%AC%94%E8%AE%B0/" title="java30天学习笔记" >
+              <span class="doc-tree-link-text">java30天学习笔记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">算法笔记</span>
+          <span class="doc-tree-count">5</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/01/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="数据结构与算法学习笔记" >
+              <span class="doc-tree-link-text">数据结构与算法学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/03/14/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/k%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91-%E7%9F%A9%E9%98%B5%E5%BF%AB%E9%80%9F%E5%B9%82/" title="k-斐波那契数列与矩阵快速幂" >
+              <span class="doc-tree-link-text">k-斐波那契数列与矩阵快速幂</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/13/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/SQL%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/" title="SQL刷题笔记" >
+              <span class="doc-tree-link-text">SQL刷题笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/25/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/%E7%81%B5%E8%8C%B6%E5%B1%B1%E7%AE%97%E6%B3%95%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/" title="灵茶山算法基础笔记" >
+              <span class="doc-tree-link-text">灵茶山算法基础笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/21/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/%E4%B8%80%E6%AC%A1%E6%80%A7%E6%90%9E%E6%87%82B%E6%A0%91/" title="一次性搞懂B树" >
+              <span class="doc-tree-link-text">一次性搞懂B树</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">项目笔记</span>
+          <span class="doc-tree-count">11</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/13/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/LLM%E5%A6%82%E4%BD%95%E6%80%9D%E7%BB%B4%E5%8F%8A%E7%93%B6%E9%A2%88%E4%BD%95%E5%9C%A8/" title="LLM如何进行思维?LLM的瓶颈何在?" >
+              <span class="doc-tree-link-text">LLM如何进行思维?LLM的瓶颈何在?</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/18/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/MYDB%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/" title="MYDB项目笔记" >
+              <span class="doc-tree-link-text">MYDB项目笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/17/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/RAG%E7%9F%A5%E8%AF%86%E5%BA%93%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/" title="RAG知识库项目笔记" >
+              <span class="doc-tree-link-text">RAG知识库项目笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/09/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/Elasticsearch(ES)%E4%B8%8B%E8%BD%BD%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/" title="Elasticsearch(ES)下载使用指南" >
+              <span class="doc-tree-link-text">Elasticsearch(ES)下载使用指南</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/04/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/Thymeleaf%E6%A8%A1%E7%89%88%E5%BC%95%E6%93%8E/" title="Thymeleaf模版引擎" >
+              <span class="doc-tree-link-text">Thymeleaf模版引擎</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/30/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/Natapp/" title="Natapp内网穿透使用" >
+              <span class="doc-tree-link-text">Natapp内网穿透使用</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/25/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/%E5%BE%AE%E4%BF%A1%E6%89%AB%E7%A0%81%E7%99%BB%E5%BD%95/" title="微信扫码登录" >
+              <span class="doc-tree-link-text">微信扫码登录</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/25/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/TecHub%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/" title="TecHub项目笔记" >
+              <span class="doc-tree-link-text">TecHub项目笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/24/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/%E6%8A%80%E6%9C%AF%E6%B4%BE%E7%8E%AF%E5%A2%83%E9%97%AE%E9%A2%98/" title="技术派项目环境问题" >
+              <span class="doc-tree-link-text">技术派项目环境问题</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/04/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/%E6%8A%80%E6%9C%AF%E6%B4%BE%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/" title="技术派项目笔记" >
+              <span class="doc-tree-link-text">技术派项目笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/01/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/RabbitMQ%E9%A1%B9%E7%9B%AE%E4%BD%BF%E7%94%A8/" title="RabbitMQ项目使用" >
+              <span class="doc-tree-link-text">RabbitMQ项目使用</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">3DGS</span>
+          <span class="doc-tree-count">5</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/06/3DGS/SSH%E8%BF%9C%E7%A8%8B%E8%B0%83%E7%94%A8%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/" title="SSH远程调用开发环境" >
+              <span class="doc-tree-link-text">SSH远程调用开发环境</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/05/3DGS/Ubuntu20%E4%BD%BF%E7%94%A8%E5%A4%9A%E4%B8%AA%E7%89%88%E6%9C%ACCUDA/" title="Ubuntu20使用多个版本CUDA" >
+              <span class="doc-tree-link-text">Ubuntu20使用多个版本CUDA</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/12/3DGS/%E4%BD%BF%E7%94%A8Postshot%E8%AE%AD%E7%BB%833DGS%E6%B5%81%E7%A8%8B/" title="使用Postshot训练3DGS模型流程" >
+              <span class="doc-tree-link-text">使用Postshot训练3DGS模型流程</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/11/3DGS/3DGS-Ubuntu%E7%8E%AF%E5%A2%83/" title="3DGS-Ubuntu环境.md" >
+              <span class="doc-tree-link-text">3DGS-Ubuntu环境.md</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/11/3DGS/3DGS%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="3DGS学习笔记" >
+              <span class="doc-tree-link-text">3DGS学习笔记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">游戏开发</span>
+          <span class="doc-tree-count">1</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/24/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/Unity%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" title="Unity游戏开发笔记" >
+              <span class="doc-tree-link-text">Unity游戏开发笔记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">Go基础</span>
+          <span class="doc-tree-count">1</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/12/01/Go%E5%9F%BA%E7%A1%80/Go%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/" title="Go基础笔记" >
+              <span class="doc-tree-link-text">Go基础笔记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">杂项笔记</span>
+          <span class="doc-tree-count">12</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/03/23/nanobot-deep-dive/" title="用 1% 的代码实现 AI Agent 框架的全部灵魂—— nanobot 深度解析" >
+              <span class="doc-tree-link-text">用 1% 的代码实现 AI Agent 框架的全部灵魂—— nanobot 深度解析</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/02/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/" title="个人博客搭建指南" >
+              <span class="doc-tree-link-text">个人博客搭建指南</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/14/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E7%A8%8B%E5%BA%8F%E5%91%98%E5%85%BB%E7%94%9F%E6%8C%87%E5%8D%97/" title="程序员养生指南" >
+              <span class="doc-tree-link-text">程序员养生指南</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/02/24/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E7%A8%8B%E5%BA%8F%E5%91%98%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E5%9C%B0%E9%97%AE%E9%97%AE%E9%A2%98/" title="程序员如何优雅地问问题" >
+              <span class="doc-tree-link-text">程序员如何优雅地问问题</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/01/31/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/Redis-KV-MySQL%E5%AD%98%E5%82%A8%E5%AF%B9%E6%AF%94/" title="Redis、KV、MySQL 存储对比" >
+              <span class="doc-tree-link-text">Redis、KV、MySQL 存储对比</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/01/28/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E6%9C%AC%E5%9C%B0GoLand%E4%B8%8E%E8%BF%9C%E7%A8%8B%E5%BC%80%E5%8F%91%E6%9C%BA%E4%BB%A3%E7%A0%81%E5%90%8C%E6%AD%A5%E4%B8%8E%E8%B0%83%E8%AF%95/" title="本地GoLand与远程开发机代码同步与调试" >
+              <span class="doc-tree-link-text">本地GoLand与远程开发机代码同步与调试</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/01/26/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/Clawdbot%E4%BD%BF%E7%94%A8/" title="Clawdbot使用" >
+              <span class="doc-tree-link-text">Clawdbot使用</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/30/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/git%E7%A7%98%E9%92%A5%E8%BF%87%E6%9C%9F%E5%A4%84%E7%90%86/" title="Redis学习笔记" >
+              <span class="doc-tree-link-text">Redis学习笔记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/11/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/node%E4%BD%BF%E7%94%A8%E8%AE%B0%E5%BD%95/" title="node使用记录" >
+              <span class="doc-tree-link-text">node使用记录</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/11/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/nvm%E6%9B%B4%E6%94%B9node%E7%89%88%E6%9C%AC/" title="nvm更改node版本" >
+              <span class="doc-tree-link-text">nvm更改node版本</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/06/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E5%B8%B8%E7%94%A8%E7%BB%84%E5%90%88%E9%94%AE%E8%AE%B0%E5%BD%95/" title="常用组合键记录" >
+              <span class="doc-tree-link-text">常用组合键记录</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/05/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/hello-world/" title="Hello World" >
+              <span class="doc-tree-link-text">Hello World</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+    </div>
+
+    
+    <div class="doc-tree-section doc-tree-section-diary">
+      <div class="doc-tree-section-label">
+        <span>学习日记</span>
+        <a class="doc-tree-section-more" href="/categories/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0/">全部 144 ↗</a>
+      </div>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2026-05</span>
+          <span class="doc-tree-count">1</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/05/07/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B42%E6%9C%88/2026.5.7%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2026.5.7学习日记" >
+              <span class="doc-tree-link-text">2026.5.7学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2026-02</span>
+          <span class="doc-tree-count">1</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/02/03/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B42%E6%9C%88/2026.2.3%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2026.2.3学习日记" >
+              <span class="doc-tree-link-text">2026.2.3学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2026-01</span>
+          <span class="doc-tree-count">2</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/01/31/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B41%E6%9C%88/2026.1.31%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2026.1.31学习日记" >
+              <span class="doc-tree-link-text">2026.1.31学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/01/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B41%E6%9C%88/2026.1.4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.1.19学习日记" >
+              <span class="doc-tree-link-text">2025.1.19学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2025-12</span>
+          <span class="doc-tree-count">4</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/12/16/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B412%E6%9C%88/2025.12.16%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.12.16学习日记" >
+              <span class="doc-tree-link-text">2025.12.16学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/12/16/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B412%E6%9C%88/2025.12.22%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.12.22学习日记" >
+              <span class="doc-tree-link-text">2025.12.22学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/12/09/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B412%E6%9C%88/2025.12.10%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.12.9学习日记" >
+              <span class="doc-tree-link-text">2025.12.9学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/12/09/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B412%E6%9C%88/2025.12.9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.12.9学习日记" >
+              <span class="doc-tree-link-text">2025.12.9学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2025-11</span>
+          <span class="doc-tree-count">18</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.19%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.19学习日记" >
+              <span class="doc-tree-link-text">2025.11.19学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/18/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.18%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.18学习日记" >
+              <span class="doc-tree-link-text">2025.11.18学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/17/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.17%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.17学习日记" >
+              <span class="doc-tree-link-text">2025.11.17学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/15/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.15%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.15学习日记" >
+              <span class="doc-tree-link-text">2025.11.15学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/14/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.14%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.14学习日记" >
+              <span class="doc-tree-link-text">2025.11.14学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/13/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.13%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.13学习日记" >
+              <span class="doc-tree-link-text">2025.11.13学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/12/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.12%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.12学习日记" >
+              <span class="doc-tree-link-text">2025.11.12学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/11/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.11%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.11学习日记" >
+              <span class="doc-tree-link-text">2025.11.11学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/10/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.10%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.10学习日记" >
+              <span class="doc-tree-link-text">2025.11.10学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/09/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.9学习日记" >
+              <span class="doc-tree-link-text">2025.11.9学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/08/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.8学习日记" >
+              <span class="doc-tree-link-text">2025.11.8学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/07/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.7%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.7学习日记" >
+              <span class="doc-tree-link-text">2025.11.7学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/06/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.6%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.6学习日记" >
+              <span class="doc-tree-link-text">2025.11.6学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/05/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.5%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.5学习日记" >
+              <span class="doc-tree-link-text">2025.11.5学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/04/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.4学习日记" >
+              <span class="doc-tree-link-text">2025.11.4学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/03/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.3%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.3学习日记" >
+              <span class="doc-tree-link-text">2025.11.3学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/02/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.2%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.2学习日记" >
+              <span class="doc-tree-link-text">2025.11.2学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/11/01/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B411%E6%9C%88/2025.11.1%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.11.1学习日记" >
+              <span class="doc-tree-link-text">2025.11.1学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2025-10</span>
+          <span class="doc-tree-count">25</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/31/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.31%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.31学习日记" >
+              <span class="doc-tree-link-text">2025.10.31学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/30/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.30%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.30学习日记" >
+              <span class="doc-tree-link-text">2025.10.30学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/29/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.29%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.29学习日记" >
+              <span class="doc-tree-link-text">2025.10.29学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/28/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.28%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.28学习日记" >
+              <span class="doc-tree-link-text">2025.10.28学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/27/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.27%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.27学习日记" >
+              <span class="doc-tree-link-text">2025.10.27学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/26/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.26%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.26学习日记" >
+              <span class="doc-tree-link-text">2025.10.26学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/25/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.25%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.25学习日记" >
+              <span class="doc-tree-link-text">2025.10.25学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/24/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.24%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.24学习日记" >
+              <span class="doc-tree-link-text">2025.10.24学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/23/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.23%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.23学习日记" >
+              <span class="doc-tree-link-text">2025.10.23学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/22/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.22%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.22学习日记" >
+              <span class="doc-tree-link-text">2025.10.22学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/21/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.21%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.21学习日记" >
+              <span class="doc-tree-link-text">2025.10.21学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/20/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.20学习日记" >
+              <span class="doc-tree-link-text">2025.10.20学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.18%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.19学习日记" >
+              <span class="doc-tree-link-text">2025.10.19学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.19%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.19学习日记" >
+              <span class="doc-tree-link-text">2025.10.19学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/17/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.17%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.17学习日记" >
+              <span class="doc-tree-link-text">2025.10.17学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/16/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.16%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.16学习日记" >
+              <span class="doc-tree-link-text">2025.10.16学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/15/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.15%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.15学习日记" >
+              <span class="doc-tree-link-text">2025.10.15学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/14/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.14%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.14学习日记" >
+              <span class="doc-tree-link-text">2025.10.14学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/13/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.13%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.13学习日记" >
+              <span class="doc-tree-link-text">2025.10.13学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/12/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.12%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.12学习日记" >
+              <span class="doc-tree-link-text">2025.10.12学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/11/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.11%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.11学习日记" >
+              <span class="doc-tree-link-text">2025.10.11学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/10/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.10%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.10学习日记" >
+              <span class="doc-tree-link-text">2025.10.10学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/09/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.9学习日记" >
+              <span class="doc-tree-link-text">2025.10.9学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/04/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.4学习日记" >
+              <span class="doc-tree-link-text">2025.10.4学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/10/03/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B410%E6%9C%88/2025.10.3%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.10.3学习日记" >
+              <span class="doc-tree-link-text">2025.10.3学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2025-09</span>
+          <span class="doc-tree-count">27</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/30/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.30%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.30学习日记" >
+              <span class="doc-tree-link-text">2025.9.30学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/29/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.29%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.29学习日记" >
+              <span class="doc-tree-link-text">2025.9.29学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/28/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.28%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.28学习日记" >
+              <span class="doc-tree-link-text">2025.9.28学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/27/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.27%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.27学习日记" >
+              <span class="doc-tree-link-text">2025.9.27学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/26/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.26%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.26学习日记" >
+              <span class="doc-tree-link-text">2025.9.26学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/25/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.25%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.25学习日记" >
+              <span class="doc-tree-link-text">2025.9.25学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/24/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.24%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.24学习日记" >
+              <span class="doc-tree-link-text">2025.9.24学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/23/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.23%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.23学习日记" >
+              <span class="doc-tree-link-text">2025.9.23学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/22/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.22%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.22学习日记" >
+              <span class="doc-tree-link-text">2025.9.22学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/20/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.20学习日记" >
+              <span class="doc-tree-link-text">2025.9.20学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.19%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.19学习日记" >
+              <span class="doc-tree-link-text">2025.9.19学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/18/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.18%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.18学习日记" >
+              <span class="doc-tree-link-text">2025.9.18学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/17/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.17%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.17学习日记" >
+              <span class="doc-tree-link-text">2025.9.17学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/16/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.16%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.16学习日记" >
+              <span class="doc-tree-link-text">2025.9.16学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/15/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.15%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.15学习日记" >
+              <span class="doc-tree-link-text">2025.9.15学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/13/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.13%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.13学习日记" >
+              <span class="doc-tree-link-text">2025.9.13学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/11/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.12%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.11学习日记" >
+              <span class="doc-tree-link-text">2025.9.11学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/11/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.11%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.11学习日记" >
+              <span class="doc-tree-link-text">2025.9.11学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/10/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.10%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.10学习日记" >
+              <span class="doc-tree-link-text">2025.9.10学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/09/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.9学习日记" >
+              <span class="doc-tree-link-text">2025.9.9学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/08/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.8学习日记" >
+              <span class="doc-tree-link-text">2025.9.8学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/06/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.6%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.6学习日记" >
+              <span class="doc-tree-link-text">2025.9.6学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/05/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.5%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.5学习日记" >
+              <span class="doc-tree-link-text">2025.9.5学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/04/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.4学习日记" >
+              <span class="doc-tree-link-text">2025.9.4学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/03/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.3%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.3学习日记" >
+              <span class="doc-tree-link-text">2025.9.3学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/02/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.2%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.2学习日记" >
+              <span class="doc-tree-link-text">2025.9.2学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/09/01/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B49%E6%9C%88/2025.9.1%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.9.1学习日记" >
+              <span class="doc-tree-link-text">2025.9.1学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2025-08</span>
+          <span class="doc-tree-count">14</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/30/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.30%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.30学习日记" >
+              <span class="doc-tree-link-text">2025.8.30学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/27/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.27%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.27学习日记" >
+              <span class="doc-tree-link-text">2025.8.27学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/20/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.20学习日记" >
+              <span class="doc-tree-link-text">2025.8.20学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/13/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.13%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.13学习日记" >
+              <span class="doc-tree-link-text">2025.8.13学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/12/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.12%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.12学习日记" >
+              <span class="doc-tree-link-text">2025.8.12学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/11/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.11%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.11学习日记" >
+              <span class="doc-tree-link-text">2025.8.11学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/09/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.9学习日记" >
+              <span class="doc-tree-link-text">2025.8.9学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/08/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.8学习日记" >
+              <span class="doc-tree-link-text">2025.8.8学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/07/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.7%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.7学习日记" >
+              <span class="doc-tree-link-text">2025.8.7学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/06/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.6%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.6学习日记" >
+              <span class="doc-tree-link-text">2025.8.6学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/05/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.5%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.5学习日记" >
+              <span class="doc-tree-link-text">2025.8.5学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/04/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.4学习日记" >
+              <span class="doc-tree-link-text">2025.8.4学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/02/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.2%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.2学习日记" >
+              <span class="doc-tree-link-text">2025.8.2学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/08/01/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B48%E6%9C%88/2025.8.1%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.8.1学习日记" >
+              <span class="doc-tree-link-text">2025.8.1学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2025-07</span>
+          <span class="doc-tree-count">28</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/31/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.31%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.31学习日记" >
+              <span class="doc-tree-link-text">2025.7.31学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/30/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.30%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.30学习日记" >
+              <span class="doc-tree-link-text">2025.7.30学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/29/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.29%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.29学习日记" >
+              <span class="doc-tree-link-text">2025.7.29学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/28/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.28%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.28学习日记" >
+              <span class="doc-tree-link-text">2025.7.28学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/26/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.26%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.26学习日记" >
+              <span class="doc-tree-link-text">2025.7.26学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/25/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.25%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.25学习日记" >
+              <span class="doc-tree-link-text">2025.7.25学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/24/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.24%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.24学习日记" >
+              <span class="doc-tree-link-text">2025.7.24学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/23/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.23%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.23学习日记" >
+              <span class="doc-tree-link-text">2025.7.23学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/22/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.22%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.22学习日记" >
+              <span class="doc-tree-link-text">2025.7.22学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/21/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.21%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.21学习日记" >
+              <span class="doc-tree-link-text">2025.7.21学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/20/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.20学习日记" >
+              <span class="doc-tree-link-text">2025.7.20学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.19%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.19学习日记" >
+              <span class="doc-tree-link-text">2025.7.19学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/18/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.18%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.18学习日记" >
+              <span class="doc-tree-link-text">2025.7.18学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/17/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.17%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.17学习日记" >
+              <span class="doc-tree-link-text">2025.7.17学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/16/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.16%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.16学习日记" >
+              <span class="doc-tree-link-text">2025.7.16学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/15/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.15%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.15学习日记" >
+              <span class="doc-tree-link-text">2025.7.15学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/14/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.14%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.14学习日记" >
+              <span class="doc-tree-link-text">2025.7.14学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/12/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.12%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.12学习日记" >
+              <span class="doc-tree-link-text">2025.7.12学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/11/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.11%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.11学习日记" >
+              <span class="doc-tree-link-text">2025.7.11学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/10/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.10%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.10学习日记" >
+              <span class="doc-tree-link-text">2025.7.10学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/09/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.9学习日记" >
+              <span class="doc-tree-link-text">2025.7.9学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/08/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.8学习日记" >
+              <span class="doc-tree-link-text">2025.7.8学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/07/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.7%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.7学习日记" >
+              <span class="doc-tree-link-text">2025.7.7学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/05/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.5%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.5学习日记" >
+              <span class="doc-tree-link-text">2025.7.5学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/04/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.4%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.4学习日记" >
+              <span class="doc-tree-link-text">2025.7.4学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/03/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.3%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.3学习日记" >
+              <span class="doc-tree-link-text">2025.7.3学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/02/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.2%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.2学习日记" >
+              <span class="doc-tree-link-text">2025.7.2学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/07/01/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B47%E6%9C%88/2025.7.1%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.7.1学习日记" >
+              <span class="doc-tree-link-text">2025.7.1学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+      <details class="doc-tree-group doc-tree-group-compact" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">2025-06</span>
+          <span class="doc-tree-count">24</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/30/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.30%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.30学习日记" >
+              <span class="doc-tree-link-text">2025.6.30学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/29/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.29%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.29学习日记" >
+              <span class="doc-tree-link-text">2025.6.29学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/28/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.28%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.28学习日记" >
+              <span class="doc-tree-link-text">2025.6.28学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/27/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.27%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.27学习日记" >
+              <span class="doc-tree-link-text">2025.6.27学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/26/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.26%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.26学习日记" >
+              <span class="doc-tree-link-text">2025.6.26学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/25/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.25%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.25学习日记" >
+              <span class="doc-tree-link-text">2025.6.25学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/24/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.24%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.24学习日记" >
+              <span class="doc-tree-link-text">2025.6.24学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/23/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.23%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.23学习日记" >
+              <span class="doc-tree-link-text">2025.6.23学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/22/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.22%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.22学习日记" >
+              <span class="doc-tree-link-text">2025.6.22学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/21/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.21%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.21学习日记" >
+              <span class="doc-tree-link-text">2025.6.21学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/20/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.20学习日记" >
+              <span class="doc-tree-link-text">2025.6.20学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.19%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.19学习日记" >
+              <span class="doc-tree-link-text">2025.6.19学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/18/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.18%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.18学习日记" >
+              <span class="doc-tree-link-text">2025.6.18学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/17/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.17%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.17学习日记" >
+              <span class="doc-tree-link-text">2025.6.17学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/16/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.16%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.16学习日记" >
+              <span class="doc-tree-link-text">2025.6.16学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/14/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.14%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.14学习日记" >
+              <span class="doc-tree-link-text">2025.6.14学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/13/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.13%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.13学习日记" >
+              <span class="doc-tree-link-text">2025.6.13学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/12/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.12%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.12学习日记" >
+              <span class="doc-tree-link-text">2025.6.12学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/11/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.11%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.11学习日记" >
+              <span class="doc-tree-link-text">2025.6.11学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/10/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.10%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.10学习日记" >
+              <span class="doc-tree-link-text">2025.6.10学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/09/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.9学习日记" >
+              <span class="doc-tree-link-text">2025.6.9学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/07/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.7%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.7学习日记" >
+              <span class="doc-tree-link-text">2025.6.7学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/06/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.6%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2025.6.6学习日记" >
+              <span class="doc-tree-link-text">2025.6.6学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2025/06/05/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.5%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0/" title="2025.6.5学习日记" >
+              <span class="doc-tree-link-text">2025.6.5学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+      
+    </div>
+    
+
+    
+    <div class="doc-tree-section doc-tree-section-recent">
+      <details class="doc-tree-group" >
+        <summary class="doc-tree-summary">
+          <span class="doc-tree-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </span>
+          <span class="doc-tree-cat-name">最近更新</span>
+          <span class="doc-tree-count">6</span>
+        </summary>
+        <ul class="doc-tree-list">
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/05/07/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B42%E6%9C%88/2026.5.7%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2026.5.7学习日记">
+              <span class="doc-tree-link-text">2026.5.7学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/03/23/nanobot-deep-dive/" title="用 1% 的代码实现 AI Agent 框架的全部灵魂—— nanobot 深度解析">
+              <span class="doc-tree-link-text">用 1% 的代码实现 AI Agent 框架的全部灵魂—— nanobot 深度解析</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/03/14/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/k%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91-%E7%9F%A9%E9%98%B5%E5%BF%AB%E9%80%9F%E5%B9%82/" title="k-斐波那契数列与矩阵快速幂">
+              <span class="doc-tree-link-text">k-斐波那契数列与矩阵快速幂</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/02/24/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E7%A8%8B%E5%BA%8F%E5%91%98%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E5%9C%B0%E9%97%AE%E9%97%AE%E9%A2%98/" title="程序员如何优雅地问问题">
+              <span class="doc-tree-link-text">程序员如何优雅地问问题</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/02/03/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B42%E6%9C%88/2026.2.3%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2026.2.3学习日记">
+              <span class="doc-tree-link-text">2026.2.3学习日记</span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="doc-tree-link" href="/2026/01/31/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B41%E6%9C%88/2026.1.31%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2026.1.31学习日记">
+              <span class="doc-tree-link-text">2026.1.31学习日记</span>
+            </a>
+          </li>
+          
+        </ul>
+      </details>
+    </div>
+    
+  </nav>
 </div>
 
 </div></aside><div class="l_main" id="main">
 
-<header class="header mobile-only"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://avatars.githubusercontent.com/u/130200522?v=4" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></a><a class="title" href="/"><div class="main" ff="title">Jakic's Blog</div><div class="sub normal cap">学习生活记录</div><div class="sub hover cap" style="opacity:0"> 踏上取经路,比抵达灵山更重要</div></a></div></header>
+<header class="header mobile-only"><div class="logo-wrap"><a class="avatar" href="/2025/06/01/contact_author/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://avatars.githubusercontent.com/u/130200522?v=4" onerror="javascript:this.classList.add('error');this.src='https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg';"></a><a class="title" href="/"><div class="main" ff="title">Jakic's Blog</div><div class="sub normal cap">学习生活记录</div><div class="sub hover cap" style="opacity:0"> 踏上取经路,比抵达灵山更重要</div></a></div></header>
+
+
+
+  
+
+<section class="doc-hero" aria-labelledby="doc-hero-title">
+  <div class="doc-hero-eyebrow">TECHNICAL KNOWLEDGE BASE</div>
+  <h1 id="doc-hero-title">Jakic 的个人技术文档库</h1>
+  <p class="doc-hero-desc">系统沉淀后端开发、算法、AI 与工程实践笔记；把走过的路，写成可以随时回看与检索的知识手册。</p>
+  <div class="doc-hero-meta">
+    <span><strong>205</strong> 篇已发布文档</span>
+    <span class="doc-sep">·</span>
+    <span><strong>9</strong> 个核心专题</span>
+    <span class="doc-sep">·</span>
+    <span>按左侧目录树或 <code>⌘K</code> 快速检索</span>
+  </div>
+  <div class="doc-hero-actions">
+    <a class="doc-btn doc-btn-primary" href="/2025/10/25/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Elasticsearch%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">开始阅读 →</a>
+    <a class="doc-btn doc-btn-ghost" href="/check-in/">查看学习打卡墙</a>
+  </div>
+</section>
+
+<section class="doc-directory" aria-labelledby="doc-directory-title">
+  <div class="doc-section-head">
+    <h2 id="doc-directory-title">知识目录</h2>
+    <a class="doc-section-link" href="/categories/">全部专题 →</a>
+  </div>
+  <div class="doc-domain-grid">
+    
+    <div class="doc-domain-card">
+      <div class="doc-domain-card-head">
+        <a class="doc-domain-card-title" href="/categories/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/">Java 后端</a>
+        <span class="doc-domain-card-count">19 篇</span>
+      </div>
+      <p class="doc-domain-card-desc">并发、JVM、Spring、MySQL 与中间件核心梳理</p>
+      <ul class="doc-domain-card-list">
+        
+        <li>
+          <a href="/2025/10/25/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/Elasticsearch%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="Elasticsearch学习笔记">Elasticsearch学习笔记</a>
+        </li>
+        
+        <li>
+          <a href="/2025/10/24/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/%E7%83%AD%E7%82%B9%E7%9F%A5%E8%AF%86%E7%82%B9%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="🔥热点知识点学习笔记">🔥热点知识点学习笔记</a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="doc-domain-card">
+      <div class="doc-domain-card-head">
+        <a class="doc-domain-card-title" href="/categories/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/">计算机基础</a>
+        <span class="doc-domain-card-count">6 篇</span>
+      </div>
+      <p class="doc-domain-card-desc">集合框架、操作系统、网络与底层原理</p>
+      <ul class="doc-domain-card-list">
+        
+        <li>
+          <a href="/2025/07/09/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/%E8%B7%A8%E5%9F%9F%E6%94%AF%E6%8C%81%E7%AC%94%E8%AE%B0/" title="跨域支持笔记">跨域支持笔记</a>
+        </li>
+        
+        <li>
+          <a href="/2025/07/09/%E5%9F%BA%E7%A1%80%E7%AC%94%E8%AE%B0/MybatisPlus%E7%AC%94%E8%AE%B0/" title="MybatisPlus笔记">MybatisPlus笔记</a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="doc-domain-card">
+      <div class="doc-domain-card-head">
+        <a class="doc-domain-card-title" href="/categories/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/">算法与数据结构</a>
+        <span class="doc-domain-card-count">5 篇</span>
+      </div>
+      <p class="doc-domain-card-desc">刷题模板、高频题解与思维总结</p>
+      <ul class="doc-domain-card-list">
+        
+        <li>
+          <a href="/2026/03/14/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/k%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91-%E7%9F%A9%E9%98%B5%E5%BF%AB%E9%80%9F%E5%B9%82/" title="k-斐波那契数列与矩阵快速幂">k-斐波那契数列与矩阵快速幂</a>
+        </li>
+        
+        <li>
+          <a href="/2025/10/13/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/SQL%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/" title="SQL刷题笔记">SQL刷题笔记</a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="doc-domain-card">
+      <div class="doc-domain-card-head">
+        <a class="doc-domain-card-title" href="/categories/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/">项目实战</a>
+        <span class="doc-domain-card-count">11 篇</span>
+      </div>
+      <p class="doc-domain-card-desc">消息队列、架构落地与完整项目复盘</p>
+      <ul class="doc-domain-card-list">
+        
+        <li>
+          <a href="/2025/11/13/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/LLM%E5%A6%82%E4%BD%95%E6%80%9D%E7%BB%B4%E5%8F%8A%E7%93%B6%E9%A2%88%E4%BD%95%E5%9C%A8/" title="LLM如何进行思维?LLM的瓶颈何在?">LLM如何进行思维?LLM的瓶颈何在?</a>
+        </li>
+        
+        <li>
+          <a href="/2025/10/18/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/MYDB%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/" title="MYDB项目笔记">MYDB项目笔记</a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="doc-domain-card">
+      <div class="doc-domain-card-head">
+        <a class="doc-domain-card-title" href="/categories/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/">AI 与工具探索</a>
+        <span class="doc-domain-card-count">12 篇</span>
+      </div>
+      <p class="doc-domain-card-desc">LLM、Agent、开发效率与工具链笔记</p>
+      <ul class="doc-domain-card-list">
+        
+        <li>
+          <a href="/2026/03/23/nanobot-deep-dive/" title="用 1% 的代码实现 AI Agent 框架的全部灵魂—— nanobot 深度解析">用 1% 的代码实现 AI Agent 框架的全部灵魂—— nanobot 深度解析</a>
+        </li>
+        
+        <li>
+          <a href="/2026/02/24/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/%E7%A8%8B%E5%BA%8F%E5%91%98%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E5%9C%B0%E9%97%AE%E9%97%AE%E9%A2%98/" title="程序员如何优雅地问问题">程序员如何优雅地问问题</a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="doc-domain-card">
+      <div class="doc-domain-card-head">
+        <a class="doc-domain-card-title" href="/categories/3DGS/">图形与 3DGS</a>
+        <span class="doc-domain-card-count">5 篇</span>
+      </div>
+      <p class="doc-domain-card-desc">3D Gaussian Splatting 与环境实战记录</p>
+      <ul class="doc-domain-card-list">
+        
+        <li>
+          <a href="/2025/08/06/3DGS/SSH%E8%BF%9C%E7%A8%8B%E8%B0%83%E7%94%A8%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/" title="SSH远程调用开发环境">SSH远程调用开发环境</a>
+        </li>
+        
+        <li>
+          <a href="/2025/08/05/3DGS/Ubuntu20%E4%BD%BF%E7%94%A8%E5%A4%9A%E4%B8%AA%E7%89%88%E6%9C%ACCUDA/" title="Ubuntu20使用多个版本CUDA">Ubuntu20使用多个版本CUDA</a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="doc-domain-card">
+      <div class="doc-domain-card-head">
+        <a class="doc-domain-card-title" href="/categories/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0/">学习日记</a>
+        <span class="doc-domain-card-count">144 篇</span>
+      </div>
+      <p class="doc-domain-card-desc">按年月持续记录的每日刷题与技术足迹</p>
+      <ul class="doc-domain-card-list">
+        
+        <li>
+          <a href="/2026/05/07/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B42%E6%9C%88/2026.5.7%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2026.5.7学习日记">2026.5.7学习日记</a>
+        </li>
+        
+        <li>
+          <a href="/2026/02/03/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B026%E5%B9%B42%E6%9C%88/2026.2.3%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="2026.2.3学习日记">2026.2.3学习日记</a>
+        </li>
+        
+      </ul>
+    </div>
+    
+  </div>
+</section>
+
+  <div class="doc-section-head doc-recent-head">
+    <h2>最近更新</h2>
+    <a class="doc-section-link" href="/archives/">查看归档 →</a>
+  </div>
 
 
 
 
 <div class="navbar top"><nav class="post"><a class="active" href="/">近期发布</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/topic/">专栏</a><a href="/archives/">归档</a></nav></div>
-
-  
-<section class="home-explorer" aria-labelledby="home-explorer-title">
-  <div class="explorer-heading">
-    <div>
-      <p class="eyebrow">KNOWLEDGE MAP</p>
-      <h1 id="home-explorer-title">从这里开始探索</h1>
+<div class="post-list post doc-post-list"><a class="post-card post doc-post-link" href="/2025/06/25/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/TecHub%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">TecHub项目笔记</h3>
+      
     </div>
-    <a class="explorer-all" href="/categories/">全部分类 <span>→</span></a>
-  </div>
-  <div class="folder-grid">
     
-      <a class="folder-card" href="/categories/Java%E9%97%AE%E7%AD%94%E7%AC%94%E8%AE%B0/" style="--folder: #667397; --folder-soft: #aeb8d0;" aria-label="浏览 Java 后端">
-        <span class="folder-tab"></span>
-        <span class="folder-sticker"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"/><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"/></svg></span>
-        <span class="folder-face">
-          <span class="folder-shine"></span>
-        </span>
-        <span class="folder-label">Java 后端</span>
-        <span class="folder-caption">并发、JVM、框架与中间件</span>
-      </a>
-    
-      <a class="folder-card" href="/categories/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/" style="--folder: #667397; --folder-soft: #aeb8d0;" aria-label="浏览 算法笔记">
-        <span class="folder-tab"></span>
-        <span class="folder-sticker"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="m14.092 10.75l-.75 2.5H9.908l.75-2.5z"/><path fill="currentColor" fill-rule="evenodd" d="M3.464 3.464C2 4.93 2 7.286 2 12s0 7.071 1.464 8.535C4.93 22 7.286 22 12 22s7.071 0 8.535-1.465C22 19.072 22 16.714 22 12s0-7.071-1.465-8.536C19.072 2 16.714 2 12 2S4.929 2 3.464 3.464m7.752 2.818a.75.75 0 0 1 .502.934l-.61 2.034h3.434l.74-2.465a.75.75 0 0 1 1.436.43l-.61 2.035H18a.75.75 0 0 1 0 1.5h-2.342l-.75 2.5H17a.75.75 0 0 1 0 1.5h-2.542l-.74 2.465a.75.75 0 0 1-1.436-.43l.61-2.035H9.458l-.74 2.465a.75.75 0 1 1-1.436-.43l.61-2.035H6a.75.75 0 0 1 0-1.5h2.342l.75-2.5H7a.75.75 0 0 1 0-1.5h2.542l.74-2.465a.75.75 0 0 1 .934-.503" clip-rule="evenodd"/></svg></span>
-        <span class="folder-face">
-          <span class="folder-shine"></span>
-        </span>
-        <span class="folder-label">算法笔记</span>
-        <span class="folder-caption">数据结构与刷题思路</span>
-      </a>
-    
-      <a class="folder-card" href="/categories/%E6%9D%82%E9%A1%B9%E7%AC%94%E8%AE%B0/" style="--folder: #667397; --folder-soft: #aeb8d0;" aria-label="浏览 AI 与 Agent">
-        <span class="folder-tab"></span>
-        <span class="folder-sticker"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M20 12a8 8 0 1 1-16 0a8 8 0 0 1 16 0" opacity=".5"/><path fill="currentColor" d="M17.712 5.453c1.047-.193 2.006-.259 2.797-.152c.77.103 1.536.393 1.956 1.064c.446.714.312 1.542-.012 2.258c-.33.728-.918 1.499-1.672 2.268c-1.516 1.547-3.836 3.226-6.597 4.697c-2.763 1.472-5.495 2.484-7.694 2.92c-1.095.217-2.098.299-2.923.201c-.8-.095-1.6-.383-2.032-1.075c-.47-.752-.296-1.63.07-2.379c.375-.768 1.032-1.586 1.872-2.403L4 12.416c0 .219.083.71.168 1.146c.045.23.09.444.123.596c-.652.666-1.098 1.263-1.339 1.756c-.277.567-.208.825-.145.925c.072.116.305.305.937.38c.609.073 1.44.018 2.455-.183c2.02-.4 4.613-1.351 7.28-2.772c2.667-1.42 4.85-3.015 6.23-4.423c.694-.707 1.15-1.334 1.377-1.836c.233-.515.167-.75.107-.844c-.07-.112-.289-.294-.883-.374c-.542-.072-1.272-.041-2.163.112L16.87 5.656c.338-.101.658-.17.842-.203"/></svg></span>
-        <span class="folder-face">
-          <span class="folder-shine"></span>
-        </span>
-        <span class="folder-label">AI 与 Agent</span>
-        <span class="folder-caption">LLM、工具与前沿探索</span>
-      </a>
-    
-      <a class="folder-card" href="/categories/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/" style="--folder: #667397; --folder-soft: #aeb8d0;" aria-label="浏览 项目实战">
-        <span class="folder-tab"></span>
-        <span class="folder-sticker"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg></span>
-        <span class="folder-face">
-          <span class="folder-shine"></span>
-        </span>
-        <span class="folder-label">项目实战</span>
-        <span class="folder-caption">从方案到落地的复盘</span>
-      </a>
-    
-      <a class="folder-card" href="/categories/3DGS/" style="--folder: #667397; --folder-soft: #aeb8d0;" aria-label="浏览 游戏与 3D">
-        <span class="folder-tab"></span>
-        <span class="folder-sticker"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="m13.629 20.472l-.542.916c-.483.816-1.69.816-2.174 0l-.542-.916c-.42-.71-.63-1.066-.968-1.262c-.338-.197-.763-.204-1.613-.219c-1.256-.021-2.043-.098-2.703-.372a5 5 0 0 1-2.706-2.706C2 14.995 2 13.83 2 11.5v-1c0-3.273 0-4.91.737-6.112a5 5 0 0 1 1.65-1.651C5.59 2 7.228 2 10.5 2h3c3.273 0 4.91 0 6.113.737a5 5 0 0 1 1.65 1.65C22 5.59 22 7.228 22 10.5v1c0 2.33 0 3.495-.38 4.413a5 5 0 0 1-2.707 2.706c-.66.274-1.447.35-2.703.372c-.85.015-1.275.022-1.613.219c-.338.196-.548.551-.968 1.262" opacity=".5"/><path fill="currentColor" d="M10.99 14.308c-1.327-.978-3.49-2.84-3.49-4.593c0-2.677 2.475-3.677 4.5-1.609c2.025-2.068 4.5-1.068 4.5 1.609c0 1.752-2.163 3.615-3.49 4.593c-.454.335-.681.502-1.01.502c-.329 0-.556-.167-1.01-.502"/></svg></span>
-        <span class="folder-face">
-          <span class="folder-shine"></span>
-        </span>
-        <span class="folder-label">游戏与 3D</span>
-        <span class="folder-caption">图形、引擎与开发记录</span>
-      </a>
-    
-      <a class="folder-card" href="/categories/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0/" style="--folder: #667397; --folder-soft: #aeb8d0;" aria-label="浏览 学习日记">
-        <span class="folder-tab"></span>
-        <span class="folder-sticker"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M14.25 4.48v3.057c0 .111 0 .27.02.406a.936.936 0 0 0 .445.683a.96.96 0 0 0 .783.072c.13-.04.272-.108.378-.159L17 8.005l1.124.534c.106.05.248.119.378.16a.958.958 0 0 0 .783-.073a.936.936 0 0 0 .444-.683c.021-.136.021-.295.021-.406V3.031c.113-.005.224-.01.332-.013C21.154 2.98 22 3.86 22 4.933v11.21c0 1.112-.906 2.01-2.015 2.08c-.97.06-2.108.179-2.985.41c-1.082.286-1.99 1.068-3.373 1.436c-.626.167-1.324.257-1.627.323V5.174c.32-.079 1.382-.203 1.674-.371c.184-.107.377-.216.576-.323m5.478 8.338a.75.75 0 0 1-.546.91l-4 1a.75.75 0 0 1-.364-1.456l4-1a.75.75 0 0 1 .91.546" clip-rule="evenodd"/><path fill="currentColor" d="M18.25 3.151c-.62.073-1.23.18-1.75.336a8.2 8.2 0 0 0-.75.27v3.182l.75-.356l.008-.005a1.13 1.13 0 0 1 .492-.13c.047 0 .094.004.138.01c.175.029.315.1.354.12l.009.005l.749.356V3.647z"/><path fill="currentColor" d="M12 5.214c-.334-.064-1.057-.161-1.718-.339C8.938 4.515 8.05 3.765 7 3.487c-.887-.234-2.041-.352-3.018-.412C2.886 3.007 2 3.9 2 4.998v11.146c0 1.11.906 2.01 2.015 2.079c.97.06 2.108.179 2.985.41c.486.129 1.216.431 1.873.726c1.005.451 2.052.797 3.127 1.034z" opacity=".5"/><path fill="currentColor" d="M4.273 12.818a.75.75 0 0 1 .91-.545l4 1a.75.75 0 1 1-.365 1.455l-4-1a.75.75 0 0 1-.545-.91m.909-4.545a.75.75 0 1 0-.364 1.455l4 1a.75.75 0 0 0 .364-1.455z"/></svg></span>
-        <span class="folder-face">
-          <span class="folder-shine"></span>
-        </span>
-        <span class="folder-label">学习日记</span>
-        <span class="folder-caption">长期积累的日常记录</span>
-      </a>
+    <p class="doc-post-row-excerpt">TecHub项目的搭建流水账</p>
     
   </div>
-</section>
-
-
-
-<div class="post-list post"><a class="post-card slide-up post" href="/2025/06/25/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/TecHub%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">TecHub项目笔记</h2><div class="excerpt"><p>TecHub项目的搭建流水账</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-24T16:00:00.000Z">2025-06-25</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>项目笔记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/24/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.24%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">2025.6.24学习日记</h2><div class="excerpt"><p>今日学习内容3DGS实验室汇报,做汇报PPT.
-下载mip-splatting工程,该项目引入了3D平滑滤波器和二维Mip滤波器,通过限制3D表示的频率来消除高频伪影,二位Mip滤波器通过模拟物理成像过程的盒式滤波器来缓解混叠效应和拓展问题.使得Mi...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-23T16:00:00.000Z">2025-06-24</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>学习日记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/24/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/Unity%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">Unity游戏开发笔记</h2><div class="excerpt"><p>核心组件在Unity中，核心组件之间的关系和访问方式可以这样梳理：
-
-基础组件关系图
-
-GameObject (游戏对象)│├── Transform (变换组件) - 控制位置&#x2F;旋转&#x2F;缩放├── Collider2D (碰撞体)...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-23T16:00:00.000Z">2025-06-24</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>游戏开发</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/24/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/%E6%8A%80%E6%9C%AF%E6%B4%BE%E7%8E%AF%E5%A2%83%E9%97%AE%E9%A2%98/">
-<article class="md-text"><h2 class="post-title">技术派项目环境问题</h2><div class="excerpt"><p>技术派项目部署过程的环境问题</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-23T16:00:00.000Z">2025-06-24</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>项目笔记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/23/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.23%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">2025.6.23学习日记</h2><div class="excerpt"><p>今日学习内容杂谈上周末时隔快一年重新做了一次周赛,第一题手速还是可以的,第二题和第三题两道中等有点吃力,第二题是完全背包相关的题目,动态规划题目一直有点苦手,需要狠狠加强一波.第三题图论虽然想到了思路,但是图论具体细节没实现完全,做的太少了.感觉算法...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-22T16:00:00.000Z">2025-06-23</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>学习日记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/22/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.22%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">2025.6.22学习日记</h2><div class="excerpt"><p>今日学习内容力扣每日一题:简单的字符串操作.
-力扣周赛回归周赛,准备再次开始一段时间的比赛,今天2 3 题答题思路都有,就差一点点,图论和动态规划还需要加强.
-生活记录晚上健身练背和二头
-</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-21T16:00:00.000Z">2025-06-22</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>学习日记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/21/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.21%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">2025.6.21学习日记</h2><div class="excerpt"><p>今日学习内容力扣每日一题:今天的每日是一个哈希计数＋排序＋贪心的中等题,比较简单.
-Mysql学习37-&gt;41
-B树学习记了一篇笔记.
-晚上学代码随想录生活记录晚上健身练背和二头
-</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-20T16:00:00.000Z">2025-06-21</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>学习日记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/21/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/%E4%B8%80%E6%AC%A1%E6%80%A7%E6%90%9E%E6%87%82B%E6%A0%91/">
-<article class="md-text"><h2 class="post-title">一次性搞懂B树</h2><div class="excerpt"><p>可视化网站算法可视化网站
-B-Tree的引入从磁盘查找数据效率低的原因
-读写数据越大速度越慢
-
-读写次数越多速度越慢
-
-
-设计文件查找系统索引可以提供更快的查询.
-哈希表优点:等值查询比较快缺点:
-
-hash冲突后,数据散列不均匀,产生大量线性查询,...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-20T16:00:00.000Z">2025-06-21</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>算法笔记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/20/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">2025.6.20学习日记</h2><div class="excerpt"><p>今日学习内容3DGS换了内存条,可能会对训练速度有影响.重新训练DashGaussian,修改了一下训练的代码,将预先存入cuda的代码改成先存入内存,使用时再动态存入cuda.虽然会变慢,但是可以让显存占用减少.下午用R8设备外出采集数据.继续学习...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-19T16:00:00.000Z">2025-06-20</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>学习日记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.19%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">2025.6.19学习日记</h2><div class="excerpt"><p>今日学习内容3DGS学习了DashGaussian论文,核心目的就是在尽可能保持渲染质量的同时,加速高斯训练速度.文章提出在训练初始阶段,高斯球是相对比较稀疏的,此时没有必要使用高分辨率图像进行训练,所以在训练初期使用低分辨率图像训练,然后通过计算低...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-18T16:00:00.000Z">2025-06-19</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>学习日记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/18/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.18%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">2025.6.18学习日记</h2><div class="excerpt"><p>今日学习内容3DGS训练DashGaussian.昨天DashGaussian训练过程会出现报错,排查后发现是子模块版本问题导致,重新安装子模块后消除报错.并且在昨天的训练过程中,在对于复杂的场景会出现爆显存的问题:通过修改scene&#x2F;ca...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-17T16:00:00.000Z">2025-06-18</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>学习日记</span></span></div></article>
-</a><a class="post-card slide-up post" href="/2025/06/17/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.17%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-<article class="md-text"><h2 class="post-title">2025.6.17学习日记</h2><div class="excerpt"><p>今日学习内容3DGS在Ubuntu系统上部署了DashGaussian项目.学习DashGaussian项目的改进点.用DashGaussian训练中.
-力扣每日一题:一道很有意思的数学题.正问题比较复杂,但是反过来想分割成为多少块就很简单了.htt...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg style="margin-bottom:2px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 2c.416 0 .753.324.753.724v1.46c.668-.012 1.417-.012 2.26-.012h4.015c.842 0 1.591 0 2.259.013v-1.46c0-.4.337-.725.753-.725s.753.324.753.724V4.25c1.445.111 2.394.384 3.09 1.055c.698.67.982 1.582 1.097 2.972L22 9H2v-.724c.116-1.39.4-2.302 1.097-2.972c.697-.67 1.645-.944 3.09-1.055V2.724c0-.4.337-.724.753-.724"/><path fill="currentColor" d="M22 14v-2c0-.839-.004-2.335-.017-3H2.01c-.013.665-.01 2.161-.01 3v2c0 3.771 0 5.657 1.172 6.828C4.343 22 6.228 22 10 22h4c3.77 0 5.656 0 6.828-1.172C22 19.658 22 17.772 22 14" opacity=".5"/><path fill="currentColor" d="M18 17a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5 4a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0-4a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><time datetime="2025-06-16T16:00:00.000Z">2025-06-17</time></span><span class="cap breadcrumb"><svg style="margin-bottom:1px" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6.95c0-.883 0-1.324.07-1.692A4 4 0 0 1 5.257 2.07C5.626 2 6.068 2 6.95 2c.386 0 .58 0 .766.017a4 4 0 0 1 2.18.904c.144.119.28.255.554.529L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .848.352C14.098 6 14.675 6 15.828 6h.374c2.632 0 3.949 0 4.804.77c.079.07.154.145.224.224c.77.855.77 2.172.77 4.804V14c0 3.771 0 5.657-1.172 6.828C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172C2 19.657 2 17.771 2 14z" opacity=".5"/><path fill="currentColor" d="M20 6.238c0-.298-.005-.475-.025-.63a3 3 0 0 0-2.583-2.582C17.197 3 16.965 3 16.5 3H9.988c.116.104.247.234.462.45L11 4c.816.816 1.224 1.224 1.712 1.495a4 4 0 0 0 .849.352C14.098 6 14.675 6 15.829 6h.373c1.78 0 2.957 0 3.798.238"/><path fill="currentColor" fill-rule="evenodd" d="M12.25 10a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg><span>学习日记</span></span></div></article>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">项目笔记</span>
+    <time datetime="2025-06-24T16:00:00.000Z">2025-06-25</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/24/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.24%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">2025.6.24学习日记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">今日学习内容3DGS实验室汇报,做汇报PPT. 下载mip-splatting工程,该项目引入了3D平滑滤波器和二维Mip滤波器,通过限制3D表示的频率来消除高频伪影,二位Mip滤波器通过模拟物理成像过程的盒式滤波...</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">学习日记</span>
+    <time datetime="2025-06-23T16:00:00.000Z">2025-06-24</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/24/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/%E6%8A%80%E6%9C%AF%E6%B4%BE%E7%8E%AF%E5%A2%83%E9%97%AE%E9%A2%98/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">技术派项目环境问题</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">技术派项目部署过程的环境问题</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">项目笔记</span>
+    <time datetime="2025-06-23T16:00:00.000Z">2025-06-24</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/24/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/Unity%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">Unity游戏开发笔记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">核心组件在Unity中，核心组件之间的关系和访问方式可以这样梳理： 基础组件关系图 GameObject (游戏对象)│├── Transform (变换组件) - 控制位置&amp;#x2F;旋转&amp;#x2F;缩放├── ...</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">游戏开发</span>
+    <time datetime="2025-06-23T16:00:00.000Z">2025-06-24</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/23/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.23%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">2025.6.23学习日记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">今日学习内容杂谈上周末时隔快一年重新做了一次周赛,第一题手速还是可以的,第二题和第三题两道中等有点吃力,第二题是完全背包相关的题目,动态规划题目一直有点苦手,需要狠狠加强一波.第三题图论虽然想到了思路,但是图论具体...</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">学习日记</span>
+    <time datetime="2025-06-22T16:00:00.000Z">2025-06-23</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/22/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.22%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">2025.6.22学习日记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">今日学习内容力扣每日一题:简单的字符串操作. 力扣周赛回归周赛,准备再次开始一段时间的比赛,今天2 3 题答题思路都有,就差一点点,图论和动态规划还需要加强. 生活记录晚上健身练背和二头</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">学习日记</span>
+    <time datetime="2025-06-21T16:00:00.000Z">2025-06-22</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/21/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.21%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">2025.6.21学习日记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">今日学习内容力扣每日一题:今天的每日是一个哈希计数＋排序＋贪心的中等题,比较简单. Mysql学习37-&amp;gt;41 B树学习记了一篇笔记. 晚上学代码随想录生活记录晚上健身练背和二头</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">学习日记</span>
+    <time datetime="2025-06-20T16:00:00.000Z">2025-06-21</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/21/%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/%E4%B8%80%E6%AC%A1%E6%80%A7%E6%90%9E%E6%87%82B%E6%A0%91/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">一次性搞懂B树</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">可视化网站算法可视化网站 B-Tree的引入从磁盘查找数据效率低的原因 读写数据越大速度越慢 读写次数越多速度越慢 设计文件查找系统索引可以提供更快的查询. 哈希表优点:等值查询比较快缺点: hash冲突后,数据散...</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">算法笔记</span>
+    <time datetime="2025-06-20T16:00:00.000Z">2025-06-21</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/20/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">2025.6.20学习日记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">今日学习内容3DGS换了内存条,可能会对训练速度有影响.重新训练DashGaussian,修改了一下训练的代码,将预先存入cuda的代码改成先存入内存,使用时再动态存入cuda.虽然会变慢,但是可以让显存占用减少....</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">学习日记</span>
+    <time datetime="2025-06-19T16:00:00.000Z">2025-06-20</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/19/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.19%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">2025.6.19学习日记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">今日学习内容3DGS学习了DashGaussian论文,核心目的就是在尽可能保持渲染质量的同时,加速高斯训练速度.文章提出在训练初始阶段,高斯球是相对比较稀疏的,此时没有必要使用高分辨率图像进行训练,所以在训练初期...</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">学习日记</span>
+    <time datetime="2025-06-18T16:00:00.000Z">2025-06-19</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/18/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.18%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">2025.6.18学习日记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">今日学习内容3DGS训练DashGaussian.昨天DashGaussian训练过程会出现报错,排查后发现是子模块版本问题导致,重新安装子模块后消除报错.并且在昨天的训练过程中,在对于复杂的场景会出现爆显存的问题...</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">学习日记</span>
+    <time datetime="2025-06-17T16:00:00.000Z">2025-06-18</time>
+  </div>
+</article>
+</a><a class="post-card post doc-post-link" href="/2025/06/17/%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B025%E5%B9%B46%E6%9C%88/2025.6.17%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<article class="doc-post-row">
+  <div class="doc-post-row-main">
+    <div class="doc-post-row-title-line">
+      <h3 class="doc-post-row-title">2025.6.17学习日记</h3>
+      
+    </div>
+    
+    <p class="doc-post-row-excerpt">今日学习内容3DGS在Ubuntu系统上部署了DashGaussian项目.学习DashGaussian项目的改进点.用DashGaussian训练中. 力扣每日一题:一道很有意思的数学题.正问题比较复杂,但是反过...</p>
+    
+  </div>
+  <div class="doc-post-row-meta">
+    <span class="doc-badge">学习日记</span>
+    <time datetime="2025-06-16T16:00:00.000Z">2025-06-17</time>
+  </div>
+</article>
 </a></div>
 
-  <div class='paginator-wrap dis-select slide-up'>
+  <div class='paginator-wrap dis-select'>
   <a class="extend prev" rel="prev" href="/page/14/"></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/13/">13</a><a class="page-number" href="/page/14/">14</a><span class="page-number current">15</span><a class="page-number" href="/page/16/">16</a><a class="page-number" href="/page/17/">17</a><a class="page-number" href="/page/18/">18</a><a class="extend next" rel="next" href="/page/16/"></a>
   </div>
 
 
 
-<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">JakicDong</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.30.0">Stellar 1.30.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+<footer class="page-footer footnote"><hr><div class="text"><p>本站由 <a href="/">JakicDong</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.30.0">Stellar 1.30.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
 </div></footer>
 <div class="main-mask" onclick="sidebar.dismiss()"></div></div><aside class="l_right">
 </aside><div class='float-panel blur'>
@@ -539,6 +2410,9 @@ hash冲突后,数据散列不均匀,产生大量线性查询,...</p></div><div c
 <script src="/js/main.js?v=1.30.0" defer></script>
 
 <script type="text/javascript">
+  const sunIcon = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+  const moonIcon = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme)
     applyThemeToGiscus(theme)
@@ -548,16 +2422,12 @@ hash冲突后,数据散列不均匀,产生大量线性查询,...</p></div><div c
   const applyThemeToGiscus = (theme) => {
     const cmt = document.getElementById('giscus')
     if (cmt) {
-      // This works before giscus load.
       cmt.setAttribute('data-theme', theme)
     }
-
     const iframe = document.querySelector('#comments > section.giscus > iframe')
     if (iframe) {
-      // This works after giscus loaded.
       const src = iframe.src
-      const newSrc = src.replace(/theme=[\w]+/, `theme=${theme}`)
-      iframe.src = newSrc
+      iframe.src = src.replace(/theme=[\w]+/, `theme=${theme}`)
     }
   }
 
@@ -567,48 +2437,155 @@ hash冲突后,数据散列不均匀,产生大量线性查询,...</p></div><div c
     applyTheme(newTheme)
     window.localStorage.setItem('Stellar.theme', newTheme)
     window.localStorage.setItem('Stellar.theme.manual', 'true')
-    utils.dark.mode = newTheme;
-    utils.dark.method.toggle.start();
-
-    const messages = {
-      light: `切换到浅色模式`,
-      dark: `切换到深色模式`,
+    if (window.utils?.dark) {
+      utils.dark.mode = newTheme
+      utils.dark.method.toggle.start()
     }
-    hud?.toast?.(messages[newTheme])
   }
 
   const updateThemeToggleButton = (theme) => {
-    const btn = document.querySelector('.theme-toggle-button')
+    const btn = document.getElementById('doc-theme-toggle') || document.querySelector('.theme-toggle-button')
     if (!btn) return
     const isDark = theme === 'dark'
     btn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式')
     btn.setAttribute('title', isDark ? '切换到浅色模式' : '切换到深色模式')
-    btn.innerHTML = isDark ? '<span class="theme-toggle-icon sun">☀</span>' : '<span class="theme-toggle-icon moon">☾</span>'
+    btn.innerHTML = isDark ? sunIcon : moonIcon
   }
 
   const mountThemeToggleButton = () => {
-    if (document.querySelector('.theme-toggle-button')) return
-    const btn = document.createElement('button')
-    btn.type = 'button'
-    btn.className = 'theme-toggle-button'
+    const btn = document.getElementById('doc-theme-toggle') || document.querySelector('.theme-toggle-button')
+    if (!btn || btn.dataset.bound === 'true') return
+    btn.dataset.bound = 'true'
     btn.addEventListener('click', switchTheme)
-    document.body.appendChild(btn)
-    updateThemeToggleButton(document.documentElement.getAttribute('data-theme') || 'dark')
+    updateThemeToggleButton(document.documentElement.getAttribute('data-theme') || 'light')
   }
 
   (() => {
     const theme = window.localStorage.getItem('Stellar.theme')
     const hasManualTheme = window.localStorage.getItem('Stellar.theme.manual') === 'true'
-    const initialTheme = hasManualTheme && (theme === 'light' || theme === 'dark') ? theme : 'dark'
+    const initialTheme = hasManualTheme && (theme === 'light' || theme === 'dark') ? theme : 'light'
     applyTheme(initialTheme)
-    utils.dark.mode = initialTheme;
-    utils.dark.method.toggle.start();
+    if (window.utils?.dark) {
+      utils.dark.mode = initialTheme
+      utils.dark.method.toggle.start()
+    }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', mountThemeToggleButton)
     } else {
       mountThemeToggleButton()
     }
   })()
+</script>
+
+<script>
+(() => {
+  const focusSearch = () => {
+    const body = document.getElementById('start')
+    const input = document.getElementById('search-input')
+    if (!input) return
+    if (window.innerWidth < 1024 && body && !body.hasAttribute('leftbar')) {
+      body.setAttribute('leftbar', '')
+      body.removeAttribute('rightbar')
+    }
+    setTimeout(() => {
+      input.focus()
+      input.select()
+    }, 30)
+  }
+
+  const closeSearch = () => {
+    const wrapper = document.getElementById('search-wrapper')
+    const input = document.getElementById('search-input')
+    if (wrapper) wrapper.setAttribute('searching', 'false')
+    if (input) input.blur()
+  }
+
+  const initDocUI = () => {
+    if (!document.querySelector('.together')) {
+      document.querySelectorAll('link[href="./style.css"]').forEach(el => el.remove())
+    }
+    const trigger = document.getElementById('doc-search-trigger')
+    if (trigger) {
+      trigger.addEventListener('click', focusSearch)
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || ''
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        focusSearch()
+      } else if (!isTyping && e.key === '/') {
+        e.preventDefault()
+        focusSearch()
+      } else if (e.key === 'Escape') {
+        closeSearch()
+        if (window.sidebar?.dismiss) sidebar.dismiss()
+      }
+    })
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('search-wrapper')
+      if (!wrapper) return
+      if (!wrapper.contains(e.target) && !e.target.closest?.('#doc-search-trigger')) {
+        wrapper.setAttribute('searching', 'false')
+      }
+    })
+
+    // 将当前激活文章滚动到左侧目录可视区
+    const activeLink = document.querySelector('.doc-tree-link.is-active')
+    if (activeLink && typeof activeLink.scrollIntoView === 'function') {
+      activeLink.scrollIntoView({ block: 'nearest' })
+    }
+
+    // 轻量右侧大纲滚动高亮（Scroll Spy）
+    const tocLinks = Array.from(document.querySelectorAll('#data-toc .toc-link'))
+    if (tocLinks.length > 0) {
+      const headings = tocLinks
+        .map(link => {
+          const href = link.getAttribute('href') || ''
+          const id = decodeURIComponent(href.replace(/^#/, ''))
+          const el = id ? document.getElementById(id) : null
+          return el ? { link, el } : null
+        })
+        .filter(Boolean)
+
+      const updateActiveToc = () => {
+        const offset = 96
+        let current = headings[0]
+        for (const item of headings) {
+          if (item.el.getBoundingClientRect().top <= offset) {
+            current = item
+          } else {
+            break
+          }
+        }
+        tocLinks.forEach(a => a.classList.remove('active'))
+        if (current) {
+          current.link.classList.add('active')
+        }
+      }
+
+      let ticking = false
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true
+          requestAnimationFrame(() => {
+            updateActiveToc()
+            ticking = false
+          })
+        }
+      }, { passive: true })
+      updateActiveToc()
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDocUI)
+  } else {
+    initDocUI()
+  }
+})()
 </script>
 
 
@@ -828,22 +2805,6 @@ hash冲突后,数据散列不均匀,产生大量线性查询,...</p></div><div c
         });
       })
     }
-  });
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    const slideUp = {
-      distance: `16px`,
-      duration: `800`,
-      interval: `100`,
-      scale: `1`,
-      opacity: 0,
-      easing: "ease-out"
-    };
-    ScrollReveal().reveal('.l_left .slide-up', slideUp);
-    ScrollReveal().reveal('.l_main .slide-up', slideUp);
-    ScrollReveal().reveal('.l_right .slide-up', slideUp);
   });
 </script>
 
